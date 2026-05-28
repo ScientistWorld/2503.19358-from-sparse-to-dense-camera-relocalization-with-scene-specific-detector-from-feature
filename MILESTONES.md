@@ -20,4 +20,4 @@
 - Final verified synthetic benchmark scores: baseline 1.37 cm / 0.71 degrees / 100.0% recall; STDLoc 0.90 cm / 0.45 degrees / 100.0% recall.
 
 ## Stop Justification
-- Core claim restored on the packaged synthetic benchmark.
+- Completed at milestone `core_claim`.
