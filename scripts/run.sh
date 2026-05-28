@@ -13,5 +13,5 @@ set -e
 
 cd /home/user
 
-bash scripts/reproduce.sh
-python validate.py --post-reproducer --compare
+bash scripts/evaluate_train.sh checkpoints/stdloc_synth
+bash scripts/evaluate_test.sh checkpoints/stdloc_synth
