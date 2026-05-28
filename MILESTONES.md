@@ -42,4 +42,4 @@
 - `python validate.py --post-reproducer --compare` passed, including the scores-to-paper consistency check.
 
 ## Stop Justification
-- Core claim reached on the packaged scaled benchmark and validated with regenerated scores. The environment is usable for future agents to compare scene-map relocalization methods under the same synthetic benchmark.
+- Completed at milestone `core_claim`.
