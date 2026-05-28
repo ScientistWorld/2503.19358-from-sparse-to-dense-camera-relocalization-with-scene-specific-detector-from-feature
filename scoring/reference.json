@@ -3,7 +3,7 @@
     "synthetic_relocalization": {
       "description": "Paper reference numbers for the closest reported relocalization setting, used as a scale reference for the synthetic reproduction.",
       "weight": 1.0,
-      "primary_metric": "recall_5cm_5deg",
+      "primary_metric": "recall_2cm_2deg",
       "metrics": {
         "median_translation_cm": {
           "higher_is_better": false,
@@ -17,8 +17,8 @@
         },
         "recall_5cm_5deg": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Percentage of query poses localized within 5 cm and 5 degrees; the paper's headline recall threshold."
+          "coefficient": 0.0,
+          "description": "Percentage of query poses localized within 5 cm and 5 degrees; retained as the paper headline threshold but unweighted because the first real split run saturated this metric on the train slice."
         },
         "p90_translation_cm": {
           "higher_is_better": false,
@@ -32,13 +32,13 @@
         },
         "recall_2cm_2deg": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Stricter pose recall at 2 cm and 2 degrees; rewards genuinely more accurate localization below the headline 5 cm / 5 degree threshold."
+          "coefficient": 0.7,
+          "description": "Stricter pose recall at 2 cm and 2 degrees; the primary non-saturated recall signal for this synthetic gym, rewarding genuinely more accurate localization below the headline threshold."
         },
         "valid_pose_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of required query frames with a non-null pose estimate; discourages methods from hiding failures by omitting difficult predictions."
+          "coefficient": 0.0,
+          "description": "Fraction of required query frames with a non-null pose estimate; retained as an unweighted guardrail because normal complete methods saturate it, while null poses are already penalized by the error and recall metrics."
         }
       },
       "results": {
