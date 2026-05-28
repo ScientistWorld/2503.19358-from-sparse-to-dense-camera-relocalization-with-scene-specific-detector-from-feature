@@ -1,8 +1,5 @@
-# This iteration finishes the train/test evaluation design pass.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Packaging audit passed: no external pre-existing artifacts are required; synthetic data is generated locally and no shared paths are referenced."
+notes: "CPU test: regenerate scores.json with the full declared metric set and rerun validation inside the packaged container."
