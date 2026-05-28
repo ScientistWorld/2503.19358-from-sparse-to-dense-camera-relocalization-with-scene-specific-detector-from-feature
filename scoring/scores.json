@@ -8,8 +8,22 @@
           "recall_5cm_5deg": 100.0
         },
         "STDLoc_7scenes_avg": {
-          "median_translation_cm": 0.8005797564983368,
-          "median_rotation_deg": 0.3577270209789276,
+          "median_translation_cm": 0.6449983417987823,
+          "median_rotation_deg": 0.36261044442653656,
+          "recall_5cm_5deg": 100.0
+        }
+      }
+    },
+    "synthetic_pipeline_ablation": {
+      "results": {
+        "STDLoc_sparse_plus_dense_feature": {
+          "median_translation_cm": 0.6449983417987823,
+          "median_rotation_deg": 0.36261044442653656,
+          "recall_5cm_5deg": 100.0
+        },
+        "STDLoc_sparse_only": {
+          "median_translation_cm": 0.829033762216568,
+          "median_rotation_deg": 0.41719359159469604,
           "recall_5cm_5deg": 100.0
         }
       }
