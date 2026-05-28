@@ -3,13 +3,13 @@
     "synthetic_relocalization": {
       "results": {
         "ACE_7scenes_avg": {
-          "median_translation_cm": 1081.1732788085938,
-          "median_rotation_deg": 90.00285339355469,
+          "median_translation_cm": 1083.218017578125,
+          "median_rotation_deg": 90.00280380249023,
           "recall_5cm_5deg": 0.0
         },
         "STDLoc_7scenes_avg": {
-          "median_translation_cm": 1010.7139587402344,
-          "median_rotation_deg": 90.00703811645508,
+          "median_translation_cm": 1020.3811340332031,
+          "median_rotation_deg": 90.01060485839844,
           "recall_5cm_5deg": 0.0
         }
       }
