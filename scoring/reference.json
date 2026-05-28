@@ -7,7 +7,17 @@
       "metrics": {
         "median_translation_cm": {"higher_is_better": false, "coefficient": -1.0},
         "median_rotation_deg": {"higher_is_better": false, "coefficient": -0.5},
-        "recall_5cm_5deg": {"higher_is_better": true, "coefficient": 0.7}
+        "recall_5cm_5deg": {"higher_is_better": true, "coefficient": 0.7},
+        "p90_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Ninetieth-percentile translation error on the evaluated query poses; catches methods that improve the median while failing hard on a minority of views."
+        },
+        "recall_2cm_2deg": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Stricter pose recall at 2 cm and 2 degrees; rewards genuinely more accurate localization below the headline 5 cm / 5 degree threshold."
+        }
       },
       "results": {
         "ACE_7scenes_avg": {"type": "baseline", "median_translation_cm": 1.10, "median_rotation_deg": 0.34, "recall_5cm_5deg": 97.1},
