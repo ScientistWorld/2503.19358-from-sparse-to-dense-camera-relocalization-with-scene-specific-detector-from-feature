@@ -8,8 +8,8 @@
           "recall_5cm_5deg": 100.0
         },
         "STDLoc_7scenes_avg": {
-          "median_translation_cm": 0.6449983417987823,
-          "median_rotation_deg": 0.36261044442653656,
+          "median_translation_cm": 0.8075591623783112,
+          "median_rotation_deg": 0.4256599694490433,
           "recall_5cm_5deg": 100.0
         }
       }
@@ -21,7 +21,7 @@
           "recall_retention_pct": 100.0
         },
         "STDLoc_sparse_plus_dense_feature": {
-          "translation_improvement_pct": 22.198784754644308,
+          "translation_improvement_pct": -17.285702203477264,
           "recall_retention_pct": 100.0
         }
       }
