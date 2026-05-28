@@ -22,9 +22,13 @@ Job `261c28a4-797` completed end-to-end, establishing `method_runs`, but the res
 
 Job `321fdbd8-866` reran with interleaved views and mutual matching, but scores remained failed: baseline 1083.22 cm / 90.00 degrees / 0.0% recall and STDLoc 1020.38 cm / 90.01 degrees / 0.0% recall. The persistent 90 degree rotation error exposed a synthetic-data bug: the camera `look_at` routine used the wrong y-axis cross-product order and produced reflection matrices rather than proper rotations. The next run regenerates data with right-handed camera rotations.
 
+Job `034e9d27-177` completed after the handedness fix and produced valid-scale poses, but STDLoc was worse than the generic baseline. Baseline reached 5.47 cm / 0.71 degrees / 42.5% recall, while STDLoc reached 7.90 cm / 0.82 degrees / 17.5% recall. This still does not support the core claim.
+
+The next iteration strengthens the actual STDLoc components instead of changing the task: matching-oriented sampling now rewards both descriptor consistency and train-view visibility, STDLoc uses a larger scene-specific landmark set, inference combines the learned detector heatmap with feature saliency, and dense refinement is accepted only when it remains a local update from the sparse pose.
+
 ## Remaining
 
-Rerun the smoke job after fixing the camera handedness bug. The next run should test the same STDLoc pipeline on proper SE(3) camera poses.
+Rerun the smoke job after strengthening STDLoc sampling, detection, and dense-refinement acceptance. The next run should show whether the paper method outperforms the weaker generic detector/random-landmark baseline on valid synthetic poses.
 
 ## Issues
 

@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Retry CPU smoke after fixing synthetic camera handedness; regenerate data, rerun baseline and STDLoc, target core_claim."
+notes: "Retry CPU smoke after strengthening STDLoc sampling, detector heat, and dense-refinement gating; target core_claim."

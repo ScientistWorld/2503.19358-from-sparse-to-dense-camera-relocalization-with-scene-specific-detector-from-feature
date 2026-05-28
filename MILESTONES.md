@@ -26,4 +26,8 @@
 - Job `321fdbd8-866` still produced failed poses, with both methods near 90 degrees median rotation error.
 - Fixed the synthetic camera generator so `look_at` emits proper right-handed rotations instead of reflection matrices.
 
+### [2026-05-28 20:08] - method_runs
+- Job `034e9d27-177` produced valid-scale poses after the handedness fix, but STDLoc was worse than the generic baseline.
+- Strengthened matching-oriented sampling with visibility weighting, increased STDLoc landmarks, blended detector heat with saliency, and gated dense refinement to local updates.
+
 ## Stop Justification

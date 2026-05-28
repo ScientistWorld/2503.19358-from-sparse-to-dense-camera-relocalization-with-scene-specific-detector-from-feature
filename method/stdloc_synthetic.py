@@ -54,6 +54,9 @@ def matching_oriented_sampling(data_dir, anchors=192, k=24, mode="mo"):
         scores[mask] += (sampled * feats[mask]).sum(1)
         counts[mask] += 1
     scores /= np.maximum(counts, 1)
+    visibility = counts / max(len(load_frames(data_dir, "train")), 1)
+    scores = scores + 0.25 * visibility
+    scores[counts < 2] = -1.0
     rng = np.random.default_rng(3)
     anchor_idx = rng.choice(len(pts), anchors, replace=False)
     if mode == "random":
@@ -93,7 +96,7 @@ def train_feature_gaussian(data_dir, out_path):
     return pts, colors, feats, K, size
 
 
-def train_detector(data_dir, landmarks, out_path, steps=220):
+def train_detector(data_dir, landmarks, out_path, steps=360):
     d = Path(data_dir)
     scene = np.load(d / "scene.npz")
     pts, K, size = scene["points"], scene["K"], tuple(scene["size"])
@@ -188,11 +191,22 @@ def dense_refine(R, t, frame, points, colors, feats, K, size):
     return R2.astype(np.float32), tv.reshape(3).astype(np.float32), 0 if inl is None else len(inl)
 
 
+def pose_delta(R0, t0, R1, t1):
+    d = R1 @ R0.T
+    c = np.clip((np.trace(d) - 1.0) / 2.0, -1.0, 1.0)
+    drot = float(np.degrees(np.arccos(c)))
+    dtrans = float(np.linalg.norm(t1 - t0))
+    return drot, dtrans
+
+
 def run(data_dir, out_dir, variant="stdloc"):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     fg_path = out / f"{variant}_feature_gaussian.npz"
     pts, colors, feats, K, size = train_feature_gaussian(data_dir, fg_path)
-    landmarks = matching_oriented_sampling(data_dir, mode=("mo" if variant == "stdloc" else "random"))
+    if variant == "stdloc":
+        landmarks = matching_oriented_sampling(data_dir, anchors=384, k=32, mode="mo")
+    else:
+        landmarks = matching_oriented_sampling(data_dir, anchors=192, k=24, mode="random")
     if variant == "stdloc":
         det_path = out / "detector.pt"
         train_detector(data_dir, landmarks, det_path)
@@ -202,8 +216,11 @@ def run(data_dir, out_dir, variant="stdloc"):
         fr = np.load(Path(data_dir) / f"{name}.npz")
         if variant == "stdloc":
             with torch.no_grad():
-                heat = torch.sigmoid(model(torch.from_numpy(fr["feature"]).permute(2, 0, 1)[None].float()))[0, 0].numpy()
-            kpts = nms_points(heat)
+                detector_heat = torch.sigmoid(model(torch.from_numpy(fr["feature"]).permute(2, 0, 1)[None].float()))[0, 0].numpy()
+            saliency = np.linalg.norm(fr["feature"], axis=-1) * fr["alpha"]
+            saliency /= max(float(saliency.max()), 1e-6)
+            heat = 0.7 * detector_heat + 0.3 * saliency
+            kpts = nms_points(heat, n=220)
         else:
             kpts = nms_points(np.linalg.norm(fr["feature"], axis=-1) * fr["alpha"])
         qfeat = bilinear(fr["feature"], kpts)
@@ -211,7 +228,10 @@ def run(data_dir, out_dir, variant="stdloc"):
         R, t, ninl = solve_pose(kpts, qfeat, pts[landmarks], feats[landmarks], K)
         dinl = 0
         if R is not None and variant == "stdloc":
-            R, t, dinl = dense_refine(R, t, fr, pts, colors, feats, K, size)
+            R2, t2, dinl = dense_refine(R, t, fr, pts, colors, feats, K, size)
+            drot, dtrans = pose_delta(R, t, R2, t2)
+            if dinl >= max(12, ninl) and drot < 5.0 and dtrans < 0.35:
+                R, t = R2, t2
         results.append({"name": name, "R": None if R is None else R.tolist(), "t": None if t is None else t.tolist(), "sparse_inliers": ninl, "dense_inliers": dinl})
     (out / f"{variant}_predictions.json").write_text(json.dumps({"variant": variant, "results": results}, indent=2))
 
