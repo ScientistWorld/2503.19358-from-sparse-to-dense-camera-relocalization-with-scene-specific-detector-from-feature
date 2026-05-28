@@ -18,9 +18,11 @@ Job `56573bf7-ebb` generated the synthetic scene and completed the baseline bran
 
 The crash was an out-of-bounds detector supervision index caused by rounding a valid projected coordinate at the right or bottom image edge. The detector target construction now clamps rounded pixel indices.
 
+Job `261c28a4-797` completed end-to-end, establishing `method_runs`, but the result did not support the core claim. Baseline: 1081.17 cm / 90.00 degrees / 0.0% recall. STDLoc: 1010.71 cm / 90.01 degrees / 0.0% recall. The method ran, but the synthetic protocol and descriptor matching produced unusable poses.
+
 ## Remaining
 
-Rerun the smoke job and inspect whether STDLoc improves over the weaker random-landmark/generic-detector baseline. If the method is within noise of the baseline, tune the detector training, landmark count, or matching thresholds before claiming `core_claim`.
+Rerun the smoke job after the benchmark and matching fixes. The next run should test whether interleaved camera coverage, more distinctive point descriptors, and mutual descriptor filtering allow STDLoc to recover accurate poses while the weaker baseline remains meaningfully worse.
 
 ## Issues
 
@@ -33,3 +35,4 @@ The filesystem had no free inodes at the start of implementation, so extracted p
 - Paper data: 7-Scenes and Cambridge Landmarks. This reproduction uses a fixed procedural scene because a full official benchmark setup is too large for a first smoke-test turn. The evaluation still measures 6-DoF relocalization with median pose errors and recall.
 - Paper scale: 30,000-step Feature Gaussian and detector training per scene. This reproduction uses a small synthetic scene and short detector training suitable for a CPU/GPU smoke job.
 - Feature extractor: the paper uses SuperPoint by default. The synthetic benchmark provides deterministic dense local descriptors so the localization algorithm can be tested without downloading pretrained weights.
+- Dataset split: the synthetic benchmark uses interleaved train/test views around the camera path so the map is trained with whole-scene coverage while test poses remain held out.

@@ -128,9 +128,30 @@ def nms_points(heat, n=180, radius=4):
     return np.stack([xs[order], ys[order]], axis=1).astype(np.float32)
 
 
+def filter_matches(qfeat, lfeat, min_matches=8):
+    sim = qfeat @ lfeat.T
+    best = np.argmax(sim, axis=1)
+    best_score = sim[np.arange(len(qfeat)), best]
+    if lfeat.shape[0] > 1:
+        second = np.partition(sim, -2, axis=1)[:, -2]
+    else:
+        second = np.full_like(best_score, -1.0)
+    reverse = np.argmax(sim, axis=0)
+    mutual = reverse[best] == np.arange(len(qfeat))
+    margin = best_score - second
+    keep = mutual & (best_score > 0.35) & (margin > 0.015)
+    if int(keep.sum()) < min_matches:
+        order = np.argsort(-(best_score + margin))[: max(min_matches, 16)]
+        keep = np.zeros(len(qfeat), dtype=bool)
+        keep[order] = True
+    return np.where(keep)[0], best[keep]
+
+
 def solve_pose(kpts, qfeat, xyz, lfeat, K):
-    idx = np.argmax(qfeat @ lfeat.T, axis=1)
-    ok, rvec, t, inliers = cv2.solvePnPRansac(xyz[idx].astype(np.float32), kpts.astype(np.float32), K, None, iterationsCount=300, reprojectionError=6.0, confidence=0.995, flags=cv2.SOLVEPNP_EPNP)
+    qi, li = filter_matches(qfeat, lfeat)
+    if len(qi) < 4:
+        return None, None, 0
+    ok, rvec, t, inliers = cv2.solvePnPRansac(xyz[li].astype(np.float32), kpts[qi].astype(np.float32), K, None, iterationsCount=500, reprojectionError=4.0, confidence=0.999, flags=cv2.SOLVEPNP_EPNP)
     if not ok:
         return None, None, 0
     R, _ = cv2.Rodrigues(rvec)

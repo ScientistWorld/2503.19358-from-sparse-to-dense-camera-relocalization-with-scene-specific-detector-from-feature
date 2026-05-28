@@ -56,7 +56,7 @@ def render_points(points, colors, feats, R, t, K, size, sigma=1.4):
     return img, fmap, depth, alpha
 
 
-def make_dataset(out_dir, seed=7, n_points=900, n_train=28, n_test=40, size=(96, 128), dim=16):
+def make_dataset(out_dir, seed=7, n_points=900, n_train=28, n_test=40, size=(96, 128), dim=32):
     rng = np.random.default_rng(seed)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -65,14 +65,17 @@ def make_dataset(out_dir, seed=7, n_points=900, n_train=28, n_test=40, size=(96,
     zs = rng.uniform(3.0, 6.2, n_points)
     points = np.stack([xs, ys, zs], axis=1).astype(np.float32)
     colors = np.stack([(xs + 2.2) / 4.4, (ys + 1.3) / 2.6, (zs - 3.0) / 3.2], axis=1).astype(np.float32)
-    W = rng.normal(size=(dim, 3)).astype(np.float32)
-    feats = np.sin(points @ W.T + rng.normal(size=(dim,)).astype(np.float32))
-    feats += 0.25 * rng.normal(size=feats.shape).astype(np.float32)
+    W = rng.normal(size=(3, dim)).astype(np.float32)
+    coord_code = points @ W
+    coord_code /= np.maximum(np.linalg.norm(coord_code, axis=1, keepdims=True), 1e-6)
+    feats = rng.normal(size=(n_points, dim)).astype(np.float32)
+    feats += 0.2 * coord_code
     feats /= np.linalg.norm(feats, axis=1, keepdims=True)
     h, w = size
     K = np.array([[92.0, 0, w / 2], [0, 92.0, h / 2], [0, 0, 1]], np.float32)
     frames = []
     total = n_train + n_test
+    train_idx = set(np.round(np.linspace(0, total - 1, n_train)).astype(int).tolist())
     for j in range(total):
         ang = 2 * np.pi * j / total
         rad = 1.0 + 0.25 * np.sin(3 * ang)
@@ -80,7 +83,7 @@ def make_dataset(out_dir, seed=7, n_points=900, n_train=28, n_test=40, size=(96,
         R = look_at(c)
         t = -R @ c
         img, fmap, depth, alpha = render_points(points, colors, feats, R, t, K, size)
-        split = "train" if j < n_train else "test"
+        split = "train" if j in train_idx else "test"
         name = f"{split}_{j:03d}"
         np.savez_compressed(out / f"{name}.npz", image=img, feature=fmap, depth=depth, alpha=alpha, R=R, t=t, K=K)
         frames.append({"name": name, "split": split})

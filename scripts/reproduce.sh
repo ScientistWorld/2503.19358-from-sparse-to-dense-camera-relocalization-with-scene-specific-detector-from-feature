@@ -18,7 +18,7 @@ set -e
 
 cd /home/user
 
-rm -rf checkpoints/stdloc_synth
+rm -rf data/synthetic_stdloc checkpoints/stdloc_synth
 mkdir -p data/synthetic_stdloc checkpoints/stdloc_synth
 python -m data.synthetic_scene
 bash scripts/baseline.sh

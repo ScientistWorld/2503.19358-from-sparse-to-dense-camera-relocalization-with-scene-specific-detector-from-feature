@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Retry CPU smoke job after fixing detector target index clamping; expected to complete STDLoc predictions and write scoring/scores.json."
+milestone: method_runs
+notes: "Retry CPU smoke after method_runs with interleaved synthetic views, distinctive descriptors, and mutual descriptor filtering; target is core_claim."

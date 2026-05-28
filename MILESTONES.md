@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -16,5 +16,10 @@
 ### [2026-05-28 19:48] - none
 - Job `56573bf7-ebb` generated data and evaluated the baseline, but STDLoc crashed during detector training.
 - Fixed detector target indexing by clamping rounded projected coordinates to the image bounds.
+
+### [2026-05-28 19:54] - method_runs
+- Job `261c28a4-797` completed the full baseline and STDLoc pipeline and wrote `scoring/scores.json`.
+- Results did not support the core claim: STDLoc reduced median translation error only from 1081.17 cm to 1010.71 cm, with 0.0% recall for both methods.
+- Updated the synthetic benchmark to use interleaved train/test camera coverage and more distinctive descriptors, and added mutual descriptor filtering before PnP.
 
 ## Stop Justification
