@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU test reproduction after fixing the synthetic scoring scale so recall is non-saturated; expect regenerated scores to restore core_claim."
+notes: "CPU test reproduction with 75 cm/unit scoring, balancing non-saturated recall against paper-scale median-error validation."

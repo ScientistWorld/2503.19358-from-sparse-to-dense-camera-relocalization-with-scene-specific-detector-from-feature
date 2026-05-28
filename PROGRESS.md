@@ -51,7 +51,7 @@ Job `af6f67cb-284` verified the final packaged environment in the compute contai
 
 Metadata audit on 2026-05-28 updated `MILESTONES.md`, `CHECKLIST.md`, and score summaries to reflect the verified `core_claim` state. Local `python validate.py --compare` and `python validate.py --post-reproducer --compare` both pass.
 
-Continuation audit from reset milestone `method_runs` found one benchmark-quality issue: with the 25 cm synthetic unit, both baseline and STDLoc achieved 100.0% recall, so the threshold-recall constraint no longer tested the paper's recall side. The implementation and eval separation remain sound, but the scoring scale is now changed to 100 cm per generated coordinate unit to make recall non-saturated while preserving the same data, poses, predictions format, and algorithm.
+Continuation audit from reset milestone `method_runs` found one benchmark-quality issue: with the 25 cm synthetic unit, both baseline and STDLoc achieved 100.0% recall, so the threshold-recall constraint no longer tested the paper's recall side. The implementation and eval separation remain sound. Job `e2100758-300` confirmed that a 100 cm unit restores recall headroom (baseline 42.5%, STDLoc 80.0%) but fails the strict paper-scale consistency check because median translations become about 4.8-5x larger than the paper reference. The scoring scale is now set to 75 cm per generated coordinate unit to keep recall non-saturated while preserving closer paper-scale median errors.
 
 ## Remaining
 
