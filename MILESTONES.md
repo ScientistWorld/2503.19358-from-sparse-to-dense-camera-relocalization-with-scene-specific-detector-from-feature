@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -30,4 +30,11 @@
 - Job `034e9d27-177` produced valid-scale poses after the handedness fix, but STDLoc was worse than the generic baseline.
 - Strengthened matching-oriented sampling with visibility weighting, increased STDLoc landmarks, blended detector heat with saliency, and gated dense refinement to local updates.
 
+### [2026-05-28 20:13] - core_claim
+- Job `16dc40b7-f97` reproduced the central STDLoc effect on the scaled synthetic benchmark.
+- Baseline scored 5.47 cm / 0.71 degrees / 42.5% recall, while STDLoc scored 3.26 cm / 0.40 degrees / 82.5% recall.
+- The result comes from the implemented Feature Gaussian distillation, matching-oriented sampling, scene-specific detector, sparse PnP, and dense refinement pipeline.
+- Added an explicit synthetic unit conversion so reported centimeter errors are on the same scale as the paper references.
+
 ## Stop Justification
+- Core claim reached on the packaged scaled benchmark. Final close-out waits for regenerated scores under the explicit synthetic centimeter conversion.

@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Retry CPU smoke after strengthening STDLoc sampling, detector heat, and dense-refinement gating; target core_claim."
+milestone: core_claim
+notes: "Regenerate scores after explicit synthetic unit conversion and run full validation; expected final close-out at core_claim."

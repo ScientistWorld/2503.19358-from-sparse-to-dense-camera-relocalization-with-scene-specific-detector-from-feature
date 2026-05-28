@@ -14,3 +14,7 @@ The paper addresses 6-DoF camera relocalization in known scenes. It augments Gau
 - 7-Scenes average median error: 0.76 cm / 0.24 degrees, with 99.1% recall at 5 cm / 5 degrees.
 - Cambridge Landmarks average median error: 10.1 cm / 0.14 degrees.
 - Ablations show matching-oriented sampling and the scene-specific detector both improve sparse-stage recall.
+
+## Reproduced Result
+
+On the packaged scaled synthetic benchmark, the latest completed run shows STDLoc improving median translation error, median rotation error, and 5 cm / 5 degree recall over the weaker detector/random-landmark baseline. The next submitted run regenerates the centimeter-normalized `scores.json` and runs the stricter post-reproducer validation.

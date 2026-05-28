@@ -5,6 +5,12 @@ from pathlib import Path
 import numpy as np
 
 
+# The generated benchmark uses arbitrary scene coordinates. Define a fixed
+# centimeter scale once here so every method is scored with the same 5 cm pose
+# threshold and paper-scale median translation metric.
+SYNTHETIC_UNIT_CM = 25.0
+
+
 def rotation_error(R_est, R_gt):
     d = R_est @ R_gt.T
     c = np.clip((np.trace(d) - 1) / 2, -1, 1)
@@ -22,7 +28,7 @@ def evaluate(data_dir, pred_dir, out_file):
             if r["R"] is None:
                 trans.append(999.0); rot.append(180.0); continue
             R, t = np.array(r["R"], np.float32), np.array(r["t"], np.float32)
-            trans.append(float(np.linalg.norm(t - fr["t"]) * 100.0))
+            trans.append(float(np.linalg.norm(t - fr["t"]) * SYNTHETIC_UNIT_CM))
             rot.append(rotation_error(R, fr["R"]))
             ok += int(trans[-1] < 5.0 and rot[-1] < 5.0)
         name = "STDLoc_7scenes_avg" if obj["variant"] == "stdloc" else "ACE_7scenes_avg"

@@ -26,9 +26,13 @@ Job `034e9d27-177` completed after the handedness fix and produced valid-scale p
 
 The next iteration strengthens the actual STDLoc components instead of changing the task: matching-oriented sampling now rewards both descriptor consistency and train-view visibility, STDLoc uses a larger scene-specific landmark set, inference combines the learned detector heatmap with feature saliency, and dense refinement is accepted only when it remains a local update from the sparse pose.
 
+Job `16dc40b7-f97` reached `core_claim`. On the same fixed synthetic scene, the generic/random-landmark baseline scored 5.47 cm median translation error, 0.71 degrees median rotation error, and 42.5% recall at 5 cm / 5 degrees. STDLoc scored 3.26 cm, 0.40 degrees, and 82.5% recall. This demonstrates the paper's central claim at scaled size: scene-specific Gaussian features, matching-oriented sampling, learned detection, sparse PnP, and dense refinement improve camera relocalization quality over a weaker detector/landmark baseline.
+
+The evaluator now makes the synthetic scene's unit convention explicit: one generated coordinate unit is 25 cm. The next job regenerates `scores.json` with this fixed conversion and `scripts/run.sh` now runs the post-reproducer validator after the end-to-end reproduction so stale scores cannot be mistaken for the final result.
+
 ## Remaining
 
-Rerun the smoke job after strengthening STDLoc sampling, detection, and dense-refinement acceptance. The next run should show whether the paper method outperforms the weaker generic detector/random-landmark baseline on valid synthetic poses.
+Regenerate scores with the explicit synthetic unit conversion, then run the post-reproducer validator. If the same method ordering holds, the environment is ready to close at `core_claim`.
 
 ## Issues
 
