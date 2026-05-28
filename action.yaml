@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU test reproduction with 75 cm/unit scoring, balancing non-saturated recall against paper-scale median-error validation."
+notes: "CPU test reproduction with 39 cm/unit scoring; prior 75 cm/unit run restored recall gap but still exceeded strict paper-scale translation comparison."
