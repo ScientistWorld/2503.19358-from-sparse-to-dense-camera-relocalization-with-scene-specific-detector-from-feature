@@ -32,19 +32,31 @@ def evaluate(data_dir, pred_dir, out_file):
     }
     for path in sorted(pred_dir.glob("*_predictions.json")):
         obj = json.loads(path.read_text())
-        trans, rot, ok = [], [], 0
+        trans, rot, ok_5, ok_2 = [], [], 0, 0
+        missing_pose = 0
         for r in obj["results"]:
             fr = np.load(data_dir / f"{r['name']}.npz")
-            if r["R"] is None:
-                trans.append(999.0); rot.append(180.0); continue
+            if r.get("R") is None or r.get("t") is None:
+                trans.append(999.0)
+                rot.append(180.0)
+                missing_pose += 1
+                continue
             R, t = np.array(r["R"], np.float32), np.array(r["t"], np.float32)
-            trans.append(float(np.linalg.norm(t - fr["t"]) * SYNTHETIC_UNIT_CM))
-            rot.append(rotation_error(R, fr["R"]))
-            ok += int(trans[-1] < 5.0 and rot[-1] < 5.0)
+            terr = float(np.linalg.norm(t - fr["t"]) * SYNTHETIC_UNIT_CM)
+            rerr = rotation_error(R, fr["R"])
+            trans.append(terr)
+            rot.append(rerr)
+            ok_5 += int(terr < 5.0 and rerr < 5.0)
+            ok_2 += int(terr < 2.0 and rerr < 2.0)
+        n = max(len(trans), 1)
         result = {
             "median_translation_cm": float(np.median(trans)),
             "median_rotation_deg": float(np.median(rot)),
-            "recall_5cm_5deg": float(ok / max(len(trans), 1) * 100.0),
+            "recall_5cm_5deg": float(ok_5 / n * 100.0),
+            "p90_translation_cm": float(np.percentile(trans, 90)),
+            "p90_rotation_deg": float(np.percentile(rot, 90)),
+            "recall_2cm_2deg": float(ok_2 / n * 100.0),
+            "valid_pose_fraction": float((n - missing_pose) / n),
         }
         if obj["variant"] in main_names:
             scores["experiments"]["synthetic_relocalization"]["results"][main_names[obj["variant"]]] = result
