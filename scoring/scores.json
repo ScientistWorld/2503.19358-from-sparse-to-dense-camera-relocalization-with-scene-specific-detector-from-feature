@@ -1,0 +1,13 @@
+{
+  "experiments": {
+    "synthetic_relocalization": {
+      "results": {
+        "ACE_7scenes_avg": {
+          "median_translation_cm": 1081.1732788085938,
+          "median_rotation_deg": 90.00285339355469,
+          "recall_5cm_5deg": 0.0
+        }
+      }
+    }
+  }
+}

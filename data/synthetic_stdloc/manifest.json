@@ -1,0 +1,278 @@
+{
+  "frames": [
+    {
+      "name": "train_000",
+      "split": "train"
+    },
+    {
+      "name": "train_001",
+      "split": "train"
+    },
+    {
+      "name": "train_002",
+      "split": "train"
+    },
+    {
+      "name": "train_003",
+      "split": "train"
+    },
+    {
+      "name": "train_004",
+      "split": "train"
+    },
+    {
+      "name": "train_005",
+      "split": "train"
+    },
+    {
+      "name": "train_006",
+      "split": "train"
+    },
+    {
+      "name": "train_007",
+      "split": "train"
+    },
+    {
+      "name": "train_008",
+      "split": "train"
+    },
+    {
+      "name": "train_009",
+      "split": "train"
+    },
+    {
+      "name": "train_010",
+      "split": "train"
+    },
+    {
+      "name": "train_011",
+      "split": "train"
+    },
+    {
+      "name": "train_012",
+      "split": "train"
+    },
+    {
+      "name": "train_013",
+      "split": "train"
+    },
+    {
+      "name": "train_014",
+      "split": "train"
+    },
+    {
+      "name": "train_015",
+      "split": "train"
+    },
+    {
+      "name": "train_016",
+      "split": "train"
+    },
+    {
+      "name": "train_017",
+      "split": "train"
+    },
+    {
+      "name": "train_018",
+      "split": "train"
+    },
+    {
+      "name": "train_019",
+      "split": "train"
+    },
+    {
+      "name": "train_020",
+      "split": "train"
+    },
+    {
+      "name": "train_021",
+      "split": "train"
+    },
+    {
+      "name": "train_022",
+      "split": "train"
+    },
+    {
+      "name": "train_023",
+      "split": "train"
+    },
+    {
+      "name": "train_024",
+      "split": "train"
+    },
+    {
+      "name": "train_025",
+      "split": "train"
+    },
+    {
+      "name": "train_026",
+      "split": "train"
+    },
+    {
+      "name": "train_027",
+      "split": "train"
+    },
+    {
+      "name": "test_028",
+      "split": "test"
+    },
+    {
+      "name": "test_029",
+      "split": "test"
+    },
+    {
+      "name": "test_030",
+      "split": "test"
+    },
+    {
+      "name": "test_031",
+      "split": "test"
+    },
+    {
+      "name": "test_032",
+      "split": "test"
+    },
+    {
+      "name": "test_033",
+      "split": "test"
+    },
+    {
+      "name": "test_034",
+      "split": "test"
+    },
+    {
+      "name": "test_035",
+      "split": "test"
+    },
+    {
+      "name": "test_036",
+      "split": "test"
+    },
+    {
+      "name": "test_037",
+      "split": "test"
+    },
+    {
+      "name": "test_038",
+      "split": "test"
+    },
+    {
+      "name": "test_039",
+      "split": "test"
+    },
+    {
+      "name": "test_040",
+      "split": "test"
+    },
+    {
+      "name": "test_041",
+      "split": "test"
+    },
+    {
+      "name": "test_042",
+      "split": "test"
+    },
+    {
+      "name": "test_043",
+      "split": "test"
+    },
+    {
+      "name": "test_044",
+      "split": "test"
+    },
+    {
+      "name": "test_045",
+      "split": "test"
+    },
+    {
+      "name": "test_046",
+      "split": "test"
+    },
+    {
+      "name": "test_047",
+      "split": "test"
+    },
+    {
+      "name": "test_048",
+      "split": "test"
+    },
+    {
+      "name": "test_049",
+      "split": "test"
+    },
+    {
+      "name": "test_050",
+      "split": "test"
+    },
+    {
+      "name": "test_051",
+      "split": "test"
+    },
+    {
+      "name": "test_052",
+      "split": "test"
+    },
+    {
+      "name": "test_053",
+      "split": "test"
+    },
+    {
+      "name": "test_054",
+      "split": "test"
+    },
+    {
+      "name": "test_055",
+      "split": "test"
+    },
+    {
+      "name": "test_056",
+      "split": "test"
+    },
+    {
+      "name": "test_057",
+      "split": "test"
+    },
+    {
+      "name": "test_058",
+      "split": "test"
+    },
+    {
+      "name": "test_059",
+      "split": "test"
+    },
+    {
+      "name": "test_060",
+      "split": "test"
+    },
+    {
+      "name": "test_061",
+      "split": "test"
+    },
+    {
+      "name": "test_062",
+      "split": "test"
+    },
+    {
+      "name": "test_063",
+      "split": "test"
+    },
+    {
+      "name": "test_064",
+      "split": "test"
+    },
+    {
+      "name": "test_065",
+      "split": "test"
+    },
+    {
+      "name": "test_066",
+      "split": "test"
+    },
+    {
+      "name": "test_067",
+      "split": "test"
+    }
+  ],
+  "seed": 7,
+  "n_points": 900
+}
