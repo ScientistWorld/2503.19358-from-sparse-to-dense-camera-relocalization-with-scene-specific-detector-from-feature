@@ -51,9 +51,11 @@ Job `af6f67cb-284` verified the final packaged environment in the compute contai
 
 Metadata audit on 2026-05-28 updated `MILESTONES.md`, `CHECKLIST.md`, and score summaries to reflect the verified `core_claim` state. Local `python validate.py --compare` and `python validate.py --post-reproducer --compare` both pass.
 
+Continuation audit from reset milestone `method_runs` found one benchmark-quality issue: with the 25 cm synthetic unit, both baseline and STDLoc achieved 100.0% recall, so the threshold-recall constraint no longer tested the paper's recall side. The implementation and eval separation remain sound, but the scoring scale is now changed to 100 cm per generated coordinate unit to make recall non-saturated while preserving the same data, poses, predictions format, and algorithm.
+
 ## Remaining
 
-The environment is verified at `core_claim`. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.
+The environment is being re-verified after the synthetic-unit scoring fix. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.
 
 ## Issues
 

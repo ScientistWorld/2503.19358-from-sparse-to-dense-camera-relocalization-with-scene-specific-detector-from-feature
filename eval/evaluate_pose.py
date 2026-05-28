@@ -7,8 +7,10 @@ import numpy as np
 
 # The generated benchmark uses arbitrary scene coordinates. Define a fixed
 # centimeter scale once here so every method is scored with the same 5 cm pose
-# threshold and paper-scale median translation metric.
-SYNTHETIC_UNIT_CM = 25.0
+# threshold. A 100 cm unit keeps the packaged task non-saturated: the weaker
+# landmark baseline has clear recall headroom, while STDLoc can still localize
+# most held-out views.
+SYNTHETIC_UNIT_CM = 100.0
 
 
 def rotation_error(R_est, R_gt):

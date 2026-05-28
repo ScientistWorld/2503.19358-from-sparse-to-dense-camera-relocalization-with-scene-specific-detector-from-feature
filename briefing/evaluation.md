@@ -4,7 +4,7 @@
 
 Evaluation reports median translation error in centimeters, median rotation error in degrees, and recall at a fixed pose threshold. Lower median errors are better; higher recall is better. Rotation error is the geodesic angle between estimated and ground-truth camera rotations.
 
-For the packaged synthetic benchmark, one generated scene coordinate unit is defined as 25 centimeters for translation-error reporting. This keeps the scaled synthetic scene on the same order as the paper's centimeter-level 7-Scenes results while preserving the fixed 5 cm / 5 degree recall criterion.
+For the packaged synthetic benchmark, one generated scene coordinate unit is defined as 100 centimeters for translation-error reporting. This keeps the 5 cm / 5 degree recall criterion non-saturated so the benchmark measures both pose-error improvement and threshold-recall headroom.
 
 ## Baselines and Targets
 
