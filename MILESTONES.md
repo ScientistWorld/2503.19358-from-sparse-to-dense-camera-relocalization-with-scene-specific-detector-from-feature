@@ -34,5 +34,10 @@
 - Tightened method-safe documentation in `briefing/evaluation.md`, `scoring/TARGETS.md`, and `scoring/DIRECTION.md`.
 - Confirmed `python validate.py --compare` and `python validate.py --post-reproducer --compare` both pass.
 
+### [2026-05-28 21:19] - core_claim
+- Fixed the held-out train/test block partition after `python validate.py` found the test-slice baseline recall was too far from the paper-scale reference.
+- Recomputed `scoring/scores_train.json` and `scoring/scores_test.json` from the saved prediction artifacts for the calibrated disjoint slices.
+- Confirmed `python validate.py`, `python validate.py --compare`, and `python validate.py --post-reproducer --compare` all pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

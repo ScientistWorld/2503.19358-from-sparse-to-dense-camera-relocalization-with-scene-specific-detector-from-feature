@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim
-notes: "Final verification passed after correcting paper reference recalls and tightening method-safe documentation; workspace is ready as a scaled synthetic relocalization gym."
+notes: "Validation now passes after recalibrating the train/test split scores and correcting paper reference recalls; workspace is ready as a scaled synthetic relocalization gym."

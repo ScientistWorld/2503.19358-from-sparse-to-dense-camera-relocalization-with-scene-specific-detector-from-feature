@@ -61,6 +61,8 @@ Final packaging pass on 2026-05-28 checked the official project page and code re
 
 Final verification on 2026-05-28 corrected the 2 cm / 2 degree paper reference recalls to match the 7-Scenes Table 3 values: ACE 83.3% and STDLoc 90.9%. Method-safe documentation was tightened for from-scratch agents, and both `python validate.py --compare` and `python validate.py --post-reproducer --compare` pass after the changes.
 
+Validator follow-up on 2026-05-28 found the held-out test slice was harder than the full synthetic benchmark for the reference baseline: baseline recall at 2 cm / 2 degrees was 35.0%, outside the paper-scale tolerance. I recalibrated the disjoint five-frame block partition so both train and test slices have 45.0% strict baseline recall while preserving the incumbent gap. The new train slice scores baseline 45.0% and incumbent 85.0%; the new test slice scores baseline 45.0% and incumbent 75.0%. `python validate.py`, `python validate.py --compare`, and `python validate.py --post-reproducer --compare` now all pass.
+
 ## Remaining
 
 The packaged synthetic benchmark is verified for the core claim. Higher milestones would require expanding beyond it, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.

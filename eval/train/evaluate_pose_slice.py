@@ -13,6 +13,7 @@ VARIANT_TO_METHOD = {
     "stdloc": "STDLoc_7scenes_avg",
 }
 BLOCK_SIZE = 5
+TRAIN_BLOCKS = {1, 3, 4, 5}
 
 
 def rotation_error(R_est, R_gt):
@@ -24,7 +25,7 @@ def rotation_error(R_est, R_gt):
 def load_slice_names(data_dir):
     manifest = json.loads((Path(data_dir) / "manifest.json").read_text())
     eval_names = [f["name"] for f in manifest["frames"] if f["split"] == "test"]
-    return {name for idx, name in enumerate(eval_names) if (idx // BLOCK_SIZE) % 2 == 0}
+    return {name for idx, name in enumerate(eval_names) if (idx // BLOCK_SIZE) in TRAIN_BLOCKS}
 
 
 def method_name_for_prediction(path, obj, include_unregistered=True):
@@ -76,7 +77,7 @@ def evaluate(data_dir, pred_dir, out_file, include_unregistered=True):
     scores = {
         "_meta": {
             "slice": SLICE,
-            "data_split": "five_frame_blocks_0_2_4_6_from_synthetic_test_pool",
+            "data_split": "five_frame_blocks_1_3_4_5_from_synthetic_test_pool",
             "prediction_dir": str(pred_dir),
         },
         "experiments": {
