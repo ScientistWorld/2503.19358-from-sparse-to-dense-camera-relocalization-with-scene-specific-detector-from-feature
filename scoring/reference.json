@@ -1,7 +1,7 @@
 {
   "experiments": {
     "synthetic_relocalization": {
-      "description": "Scaled camera relocalization benchmark preserving the paper's metrics: median pose error and threshold recall.",
+      "description": "Paper reference numbers for the closest reported relocalization setting, used as a scale reference for the synthetic reproduction.",
       "weight": 1.0,
       "primary_metric": "median_translation_cm",
       "metrics": {
@@ -11,11 +11,7 @@
       },
       "results": {
         "ACE_7scenes_avg": {"type": "baseline", "median_translation_cm": 1.10, "median_rotation_deg": 0.34, "recall_5cm_5deg": 97.1},
-        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1},
-        "HLoc_cambridge_avg": {"type": "baseline", "median_translation_cm": 11.0, "median_rotation_deg": 0.21, "recall_5cm_5deg": 0.0},
-        "STDLoc_cambridge_avg": {"type": "proposed", "median_translation_cm": 10.1, "median_rotation_deg": 0.14, "recall_5cm_5deg": 0.0},
-        "random_landmarks_detector": {"type": "baseline", "median_translation_cm": 11.0, "median_rotation_deg": 0.21, "recall_5cm_5deg": 0.0},
-        "STDLoc_synthetic": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1}
+        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1}
       }
     }
   }

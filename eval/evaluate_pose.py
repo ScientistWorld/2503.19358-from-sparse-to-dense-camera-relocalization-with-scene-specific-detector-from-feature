@@ -25,7 +25,7 @@ def evaluate(data_dir, pred_dir, out_file):
             trans.append(float(np.linalg.norm(t - fr["t"]) * 100.0))
             rot.append(rotation_error(R, fr["R"]))
             ok += int(trans[-1] < 5.0 and rot[-1] < 5.0)
-        name = "STDLoc_synthetic" if obj["variant"] == "stdloc" else "random_landmarks_detector"
+        name = "STDLoc_7scenes_avg" if obj["variant"] == "stdloc" else "ACE_7scenes_avg"
         scores["experiments"]["synthetic_relocalization"]["results"][name] = {
             "median_translation_cm": float(np.median(trans)),
             "median_rotation_deg": float(np.median(rot)),

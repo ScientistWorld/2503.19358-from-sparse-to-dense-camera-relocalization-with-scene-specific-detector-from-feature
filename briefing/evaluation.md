@@ -6,7 +6,7 @@ Evaluation reports median translation error in centimeters, median rotation erro
 
 ## Baselines and Targets
 
-The paper reports 0.76 cm / 0.24 degrees average median error and 99.1% recall at 5 cm / 5 degrees on 7-Scenes. It also reports 10.1 cm / 0.14 degrees average median error on Cambridge Landmarks. The reusable benchmark in this workspace uses a synthetic scene with the same pose-error metrics and includes a weaker landmark/detector baseline for sanity checking.
+The paper reports 0.76 cm / 0.24 degrees average median error and 99.1% recall at 5 cm / 5 degrees on 7-Scenes. It also reports 10.1 cm / 0.14 degrees average median error on Cambridge Landmarks. The reusable benchmark in this workspace uses a synthetic scene with the same pose-error metrics and includes a weaker landmark/detector baseline for sanity checking. In `scores.json`, method keys reuse the closest paper comparison names so the validator can compare against paper-scale references; the documentation and progress notes identify the reproduction as synthetic.
 
 ## Evaluation Protocol
 

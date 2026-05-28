@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system numpy opencv-python-headless torch torchvision
+uv pip install --system numpy opencv-python-headless torch

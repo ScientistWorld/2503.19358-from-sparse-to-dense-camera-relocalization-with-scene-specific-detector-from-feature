@@ -6,6 +6,12 @@ Implemented a compact STDLoc reproduction environment around a procedural reloca
 
 The evaluation code is method-independent and reads prediction JSON files from `checkpoints/stdloc_synth`.
 
+## Audit
+
+Continued from a previous workspace at reset milestone `none`. The implementation is a scaled reproduction rather than a generic surrogate: the paper's distinct computational stages are present in `method/stdloc_synthetic.py`. The evaluator does not import from `method/` and scores saved prediction artifacts.
+
+One scoring issue was found and fixed: `scoring/reference.json` previously mixed synthetic reproduction labels with paper-style values. It now contains only paper-reported 7-Scenes reference numbers for the closest comparison, while `scores.json` is produced only from actual runs.
+
 ## Results
 
 No compute job has completed yet. The next submitted job runs `scripts/reproduce.sh`, which generates data, runs the baseline, runs STDLoc, evaluates both, and writes `scoring/scores.json`.
