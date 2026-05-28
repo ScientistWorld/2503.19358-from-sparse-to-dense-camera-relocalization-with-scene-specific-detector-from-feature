@@ -8,8 +8,8 @@
           "recall_5cm_5deg": 100.0
         },
         "STDLoc_7scenes_avg": {
-          "median_translation_cm": 0.8075591623783112,
-          "median_rotation_deg": 0.4256599694490433,
+          "median_translation_cm": 0.9022376537322998,
+          "median_rotation_deg": 0.4484765976667404,
           "recall_5cm_5deg": 100.0
         }
       }
