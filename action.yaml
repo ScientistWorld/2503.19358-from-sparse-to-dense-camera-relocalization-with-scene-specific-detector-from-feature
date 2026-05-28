@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "CPU verification of the stable core-claim gym: regenerate the synthetic benchmark, run baseline and STDLoc, evaluate the core relocalization metrics, and run post-reproducer validation."
+notes: "Core claim reproduced and verified in job af6f67cb-284. The packaged reproduction regenerates the synthetic benchmark, runs baseline and STDLoc, evaluates saved artifacts, and passes post-reproducer validation."

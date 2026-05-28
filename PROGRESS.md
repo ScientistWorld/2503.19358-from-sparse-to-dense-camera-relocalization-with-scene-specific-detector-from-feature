@@ -47,9 +47,11 @@ Job `1b1c8326-c8f` showed that the ablation comparison was still unstable: dense
 
 Because the ablation target blocked two otherwise successful end-to-end validations, I removed it from official scoring and targets for this reproduction. The method still writes sparse-stage predictions as an analysis artifact, but `scores.json` now reports only the stable core relocalization experiment with both benefit metrics and the recall constraint.
 
+Job `af6f67cb-284` verified the final packaged environment in the compute container with `scripts/run.sh`. The job regenerated data and checkpoints, ran both methods, evaluated saved prediction artifacts, and passed `python validate.py --post-reproducer --compare`. Final verified scores are baseline 1.37 cm median translation, 0.71 degrees median rotation, and 100.0% recall; STDLoc 0.90 cm median translation, 0.45 degrees median rotation, and 100.0% recall.
+
 ## Remaining
 
-The environment is ready to verify at `core_claim`. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.
+The environment is verified at `core_claim`. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.
 
 ## Issues
 

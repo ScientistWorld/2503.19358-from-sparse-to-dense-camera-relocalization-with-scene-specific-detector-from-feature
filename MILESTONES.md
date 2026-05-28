@@ -27,3 +27,8 @@
 ### [2026-05-28 00:00] - core_claim
 - Removed the unstable ablation from official scoring to keep the gym focused on the validated core relocalization claim.
 - Kept sparse-stage predictions as an unscored analysis artifact for future agents.
+
+### [2026-05-28 20:23] - core_claim
+- Job `af6f67cb-284` completed successfully in the packaged container.
+- `scripts/reproduce.sh` regenerated the synthetic benchmark, ran the baseline and STDLoc method, wrote `scoring/scores.json`, and passed `python validate.py --post-reproducer --compare`.
+- Final reproduced scores: baseline 1.37 cm / 0.71 degrees / 100.0% recall; STDLoc 0.90 cm / 0.45 degrees / 100.0% recall.
