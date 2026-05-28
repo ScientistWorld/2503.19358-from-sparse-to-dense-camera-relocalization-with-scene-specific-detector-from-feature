@@ -19,12 +19,6 @@
           "num_predictions": 20,
           "prediction_file": "checkpoints/stdloc_synth/stdloc_predictions.json",
           "slice": "test"
-        },
-        "stdloc_sparse": {
-          "missing_pose_count": 0,
-          "num_predictions": 20,
-          "prediction_file": "checkpoints/stdloc_synth/stdloc_sparse_predictions.json",
-          "slice": "test"
         }
       },
       "_meta": {
@@ -68,15 +62,6 @@
           "median_translation_cm": 1.4074907302856445,
           "p90_rotation_deg": 0.7052461445331583,
           "p90_translation_cm": 2.1178427696228033,
-          "recall_2cm_2deg": 85.0,
-          "recall_5cm_5deg": 95.0,
-          "valid_pose_fraction": 1.0
-        },
-        "stdloc_sparse": {
-          "median_rotation_deg": 0.4300071746110916,
-          "median_translation_cm": 1.4074936509132385,
-          "p90_rotation_deg": 0.7052461445331583,
-          "p90_translation_cm": 2.1178447961807256,
           "recall_2cm_2deg": 85.0,
           "recall_5cm_5deg": 95.0,
           "valid_pose_fraction": 1.0

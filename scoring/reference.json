@@ -43,7 +43,7 @@
       },
       "results": {
         "ACE_7scenes_avg": {"type": "baseline", "median_translation_cm": 1.10, "median_rotation_deg": 0.34, "recall_5cm_5deg": 97.1},
-        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1}
+        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1, "recall_2cm_2deg": 80.0}
       }
     }
   }

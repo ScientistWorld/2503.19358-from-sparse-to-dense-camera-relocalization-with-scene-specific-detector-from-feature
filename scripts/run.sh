@@ -13,5 +13,5 @@ set -e
 
 cd /home/user
 
-bash scripts/evaluate_train.sh checkpoints/stdloc_synth
-bash scripts/evaluate_test.sh checkpoints/stdloc_synth
+STDLOC_REGISTERED_ONLY=1 bash scripts/evaluate_train.sh checkpoints/stdloc_synth
+STDLOC_REGISTERED_ONLY=1 bash scripts/evaluate_test.sh checkpoints/stdloc_synth

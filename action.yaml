@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Five-frame block-held-out split; 21 train metric values and 21 test metric values from real CPU job b9da3f24-820. STDLoc vs ACE: train recall_2cm_2deg 75 vs 55, test 85 vs 35; median translation train/test 1.44/1.41 cm vs ACE 1.83/2.72 cm. Saturated headline recall_5cm_5deg and valid_pose_fraction are retained as unweighted diagnostics."
+notes: "Five-frame block-held-out split; 14 train metric values and 14 test metric values from real CPU job b9da3f24-820 over registered ACE and STDLoc methods. STDLoc vs ACE: train recall_2cm_2deg 75 vs 55, test 85 vs 35; median translation train/test 1.44/1.41 cm vs ACE 1.83/2.72 cm. Saturated headline recall_5cm_5deg and valid_pose_fraction are retained as unweighted diagnostics."
