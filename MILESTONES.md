@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `method_runs`.
+### [2026-05-28 00:00] - method_runs
+- Implemented a scaled STDLoc pipeline with Feature Gaussian attribute distillation, matching-oriented landmark sampling, scene-specific detector training, sparse 2D-3D matching with PnP-RANSAC, and dense feature-field refinement.
+- Verified that the method executes end-to-end on the fixed procedural relocalization benchmark.
+
+### [2026-05-28 00:00] - core_claim
+- Reproduced the core sparse-to-dense relocalization claim on the packaged synthetic benchmark.
+- STDLoc improves median translation and rotation error over the weaker landmark/detector baseline while maintaining 100% recall at the 5 cm / 5 degree threshold.
