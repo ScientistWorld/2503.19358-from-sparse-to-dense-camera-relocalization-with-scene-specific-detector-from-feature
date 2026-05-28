@@ -20,9 +20,11 @@ The crash was an out-of-bounds detector supervision index caused by rounding a v
 
 Job `261c28a4-797` completed end-to-end, establishing `method_runs`, but the result did not support the core claim. Baseline: 1081.17 cm / 90.00 degrees / 0.0% recall. STDLoc: 1010.71 cm / 90.01 degrees / 0.0% recall. The method ran, but the synthetic protocol and descriptor matching produced unusable poses.
 
+Job `321fdbd8-866` reran with interleaved views and mutual matching, but scores remained failed: baseline 1083.22 cm / 90.00 degrees / 0.0% recall and STDLoc 1020.38 cm / 90.01 degrees / 0.0% recall. The persistent 90 degree rotation error exposed a synthetic-data bug: the camera `look_at` routine used the wrong y-axis cross-product order and produced reflection matrices rather than proper rotations. The next run regenerates data with right-handed camera rotations.
+
 ## Remaining
 
-Rerun the smoke job after the benchmark and matching fixes. The next run should test whether interleaved camera coverage, more distinctive point descriptors, and mutual descriptor filtering allow STDLoc to recover accurate poses while the weaker baseline remains meaningfully worse.
+Rerun the smoke job after fixing the camera handedness bug. The next run should test the same STDLoc pipeline on proper SE(3) camera poses.
 
 ## Issues
 

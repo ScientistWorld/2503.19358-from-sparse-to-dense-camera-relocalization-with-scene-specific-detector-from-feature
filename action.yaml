@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Retry CPU smoke after method_runs with interleaved synthetic views, distinctive descriptors, and mutual descriptor filtering; target is core_claim."
+notes: "Retry CPU smoke after fixing synthetic camera handedness; regenerate data, rerun baseline and STDLoc, target core_claim."

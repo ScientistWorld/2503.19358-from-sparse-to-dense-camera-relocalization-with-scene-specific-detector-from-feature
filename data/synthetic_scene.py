@@ -12,7 +12,9 @@ def look_at(camera_center, target=(0.0, 0.0, 4.5)):
     z /= np.linalg.norm(z)
     x = np.cross(z, np.array([0.0, 1.0, 0.0], np.float32))
     x /= np.linalg.norm(x)
-    y = np.cross(x, z)
+    # Use a proper right-handed camera frame. The opposite cross-product order
+    # creates a reflection matrix, which OpenCV PnP cannot reproduce.
+    y = np.cross(z, x)
     return np.stack([x, y, z], axis=0)
 
 

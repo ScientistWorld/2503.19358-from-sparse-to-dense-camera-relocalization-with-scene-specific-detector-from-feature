@@ -22,4 +22,8 @@
 - Results did not support the core claim: STDLoc reduced median translation error only from 1081.17 cm to 1010.71 cm, with 0.0% recall for both methods.
 - Updated the synthetic benchmark to use interleaved train/test camera coverage and more distinctive descriptors, and added mutual descriptor filtering before PnP.
 
+### [2026-05-28 20:01] - method_runs
+- Job `321fdbd8-866` still produced failed poses, with both methods near 90 degrees median rotation error.
+- Fixed the synthetic camera generator so `look_at` emits proper right-handed rotations instead of reflection matrices.
+
 ## Stop Justification
