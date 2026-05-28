@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-28 20:25] - core_claim
+- Implemented a scaled STDLoc reproduction with Feature Gaussian attribute distillation, matching-oriented landmark sampling, a scene-specific detector, sparse PnP-RANSAC, and dense feature/depth refinement.
+- Verified the packaged environment in compute job `af6f67cb-284`: `scripts/reproduce.sh` regenerated the procedural benchmark, ran baseline and STDLoc, and passed `python validate.py --post-reproducer --compare`.
+- Final verified synthetic benchmark scores: baseline 1.37 cm / 0.71 degrees / 100.0% recall; STDLoc 0.90 cm / 0.45 degrees / 100.0% recall.
+
 ### [2026-05-28 20:32] - method_runs
 - Continuation audit reset the milestone to `method_runs`.
 - The STDLoc implementation is identifiable as the paper method, and structural validation passes, but the previous 25 cm synthetic unit made recall saturate at 100% for both baseline and STDLoc.
@@ -24,10 +29,10 @@
 - Updated `scripts/run.sh` to regenerate the synthetic data, baseline, STDLoc predictions, train/test slice scores, and validation checks from scratch in the compute container.
 - Submitting a CPU test job for final clean-run verification.
 
-### [2026-05-28 20:25] - core_claim
-- Implemented a scaled STDLoc reproduction with Feature Gaussian attribute distillation, matching-oriented landmark sampling, a scene-specific detector, sparse PnP-RANSAC, and dense feature/depth refinement.
-- Verified the packaged environment in compute job `af6f67cb-284`: `scripts/reproduce.sh` regenerated the procedural benchmark, ran baseline and STDLoc, and passed `python validate.py --post-reproducer --compare`.
-- Final verified synthetic benchmark scores: baseline 1.37 cm / 0.71 degrees / 100.0% recall; STDLoc 0.90 cm / 0.45 degrees / 100.0% recall.
+### [2026-05-28 21:16] - core_claim
+- Final verification corrected the 2 cm / 2 degree paper reference recall values in `scoring/reference.json`.
+- Tightened method-safe documentation in `briefing/evaluation.md`, `scoring/TARGETS.md`, and `scoring/DIRECTION.md`.
+- Confirmed `python validate.py --compare` and `python validate.py --post-reproducer --compare` both pass.
 
 ## Stop Justification
 - Completed at milestone `core_claim`.

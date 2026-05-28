@@ -59,6 +59,8 @@ Final scoring audit on 2026-05-28 aligned `scripts/evaluate.sh` with the richer 
 
 Final packaging pass on 2026-05-28 checked the official project page and code release at `https://github.com/zju3dv/STDLoc`. The official repository confirms that full-scale reproduction uses CUDA Gaussian rasterization, public 7-Scenes/Cambridge assets, SuperPoint-style encoders, and pretrained maps; this workspace keeps the scaled synthetic benchmark because it is the feasible reusable gym under the available budget. `scripts/run.sh` now performs a clean end-to-end reproduction from regenerated data instead of only re-evaluating existing checkpoint artifacts, then writes the train/test slice score files and runs both validators.
 
+Final verification on 2026-05-28 corrected the 2 cm / 2 degree paper reference recalls to match the 7-Scenes Table 3 values: ACE 83.3% and STDLoc 90.9%. Method-safe documentation was tightened for from-scratch agents, and both `python validate.py --compare` and `python validate.py --post-reproducer --compare` pass after the changes.
+
 ## Remaining
 
 The packaged synthetic benchmark is verified for the core claim. Higher milestones would require expanding beyond it, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.

@@ -8,8 +8,8 @@ For the packaged synthetic benchmark, one generated scene coordinate unit is def
 
 ## Baselines and Targets
 
-The paper reports 0.76 cm / 0.24 degrees average median error and 99.1% recall at 5 cm / 5 degrees on 7-Scenes. It also reports 10.1 cm / 0.14 degrees average median error on Cambridge Landmarks. The reusable benchmark in this workspace uses a synthetic scene with the same pose-error metrics and includes a weaker landmark/detector baseline for sanity checking. In `scores.json`, method keys reuse the closest paper comparison names so the validator can compare against paper-scale references; the documentation and progress notes identify the reproduction as synthetic.
+The paper reports 0.76 cm / 0.24 degrees average median error and 99.1% recall at 5 cm / 5 degrees on 7-Scenes. It also reports 10.1 cm / 0.14 degrees average median error on Cambridge Landmarks. The reusable benchmark in this workspace uses a synthetic scene with the same pose-error metrics and includes a weaker reference system for sanity checking. In `scores.json`, method keys reuse the closest paper comparison names so the validator can compare against paper-scale references; the documentation and progress notes identify the reproduction as synthetic.
 
 ## Evaluation Protocol
 
-Run `scripts/reproduce.sh` to generate the benchmark scene, run the baseline and proposed method, and write `scoring/scores.json`. The evaluator only reads prediction artifacts from `checkpoints/stdloc_synth`; it does not import from `method/`.
+Run `scripts/reproduce.sh` to generate the benchmark scene, run the included reference systems, and write `scoring/scores.json`. The evaluator only reads prediction artifacts from `checkpoints/stdloc_synth`; it does not import from `method/`.
