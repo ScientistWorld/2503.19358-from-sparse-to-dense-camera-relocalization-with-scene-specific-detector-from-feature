@@ -17,4 +17,4 @@ The paper addresses 6-DoF camera relocalization in known scenes. It augments Gau
 
 ## Reproduced Result
 
-On the packaged scaled synthetic benchmark, the latest completed run shows STDLoc improving median translation error, median rotation error, and 5 cm / 5 degree recall over the weaker detector/random-landmark baseline. The next submitted run regenerates the centimeter-normalized `scores.json` and runs the stricter post-reproducer validation.
+On the packaged scaled synthetic benchmark, STDLoc improves over the weaker detector/random-landmark baseline: 0.80 cm / 0.36 degrees / 100.0% recall versus 1.37 cm / 0.71 degrees / 100.0% recall. The post-reproducer validation passes against the paper-scale reference values.

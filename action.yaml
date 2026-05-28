@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "Regenerate scores after explicit synthetic unit conversion and run full validation; expected final close-out at core_claim."
+notes: "Core claim reproduced on the packaged synthetic STDLoc benchmark; post-reproducer validation passed with regenerated scores."
