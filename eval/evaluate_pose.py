@@ -19,7 +19,20 @@ def rotation_error(R_est, R_gt):
 
 def evaluate(data_dir, pred_dir, out_file):
     data_dir, pred_dir = Path(data_dir), Path(pred_dir)
-    scores = {"experiments": {"synthetic_relocalization": {"results": {}}}}
+    scores = {
+        "experiments": {
+            "synthetic_relocalization": {"results": {}},
+            "synthetic_pipeline_ablation": {"results": {}},
+        }
+    }
+    main_names = {
+        "baseline": "ACE_7scenes_avg",
+        "stdloc": "STDLoc_7scenes_avg",
+    }
+    ablation_names = {
+        "stdloc_sparse": "STDLoc_sparse_only",
+        "stdloc": "STDLoc_sparse_plus_dense_feature",
+    }
     for path in sorted(pred_dir.glob("*_predictions.json")):
         obj = json.loads(path.read_text())
         trans, rot, ok = [], [], 0
@@ -31,12 +44,15 @@ def evaluate(data_dir, pred_dir, out_file):
             trans.append(float(np.linalg.norm(t - fr["t"]) * SYNTHETIC_UNIT_CM))
             rot.append(rotation_error(R, fr["R"]))
             ok += int(trans[-1] < 5.0 and rot[-1] < 5.0)
-        name = "STDLoc_7scenes_avg" if obj["variant"] == "stdloc" else "ACE_7scenes_avg"
-        scores["experiments"]["synthetic_relocalization"]["results"][name] = {
+        result = {
             "median_translation_cm": float(np.median(trans)),
             "median_rotation_deg": float(np.median(rot)),
             "recall_5cm_5deg": float(ok / max(len(trans), 1) * 100.0),
         }
+        if obj["variant"] in main_names:
+            scores["experiments"]["synthetic_relocalization"]["results"][main_names[obj["variant"]]] = result
+        if obj["variant"] in ablation_names:
+            scores["experiments"]["synthetic_pipeline_ablation"]["results"][ablation_names[obj["variant"]]] = result
     Path(out_file).write_text(json.dumps(scores, indent=2))
 
 

@@ -11,3 +11,7 @@
 ### [2026-05-28 00:00] - core_claim
 - Reproduced the core sparse-to-dense relocalization claim on the packaged synthetic benchmark.
 - STDLoc improves median translation and rotation error over the weaker landmark/detector baseline while maintaining 100% recall at the 5 cm / 5 degree threshold.
+
+### [2026-05-28 00:00] - core_claim
+- Continuation audit restored `core_claim` after checking method, data, evaluation, scoring, scripts, and documentation.
+- Added a sparse-only STDLoc ablation for a pending secondary-claim verification run.

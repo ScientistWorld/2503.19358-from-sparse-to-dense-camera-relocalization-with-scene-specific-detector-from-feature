@@ -203,18 +203,20 @@ def run(data_dir, out_dir, variant="stdloc"):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     fg_path = out / f"{variant}_feature_gaussian.npz"
     pts, colors, feats, K, size = train_feature_gaussian(data_dir, fg_path)
-    if variant == "stdloc":
+    uses_scene_detector = variant in {"stdloc", "stdloc_sparse"}
+    uses_dense_refine = variant == "stdloc"
+    if uses_scene_detector:
         landmarks = matching_oriented_sampling(data_dir, anchors=384, k=32, mode="mo")
     else:
         landmarks = matching_oriented_sampling(data_dir, anchors=192, k=24, mode="random")
-    if variant == "stdloc":
-        det_path = out / "detector.pt"
+    if uses_scene_detector:
+        det_path = out / f"{variant}_detector.pt"
         train_detector(data_dir, landmarks, det_path)
         model = Detector(feats.shape[1]); model.load_state_dict(torch.load(det_path, map_location="cpu")); model.eval()
     results = []
     for name in load_frames(data_dir, "test"):
         fr = np.load(Path(data_dir) / f"{name}.npz")
-        if variant == "stdloc":
+        if uses_scene_detector:
             with torch.no_grad():
                 detector_heat = torch.sigmoid(model(torch.from_numpy(fr["feature"]).permute(2, 0, 1)[None].float()))[0, 0].numpy()
             saliency = np.linalg.norm(fr["feature"], axis=-1) * fr["alpha"]
@@ -227,7 +229,7 @@ def run(data_dir, out_dir, variant="stdloc"):
         qfeat /= np.maximum(np.linalg.norm(qfeat, axis=1, keepdims=True), 1e-6)
         R, t, ninl = solve_pose(kpts, qfeat, pts[landmarks], feats[landmarks], K)
         dinl = 0
-        if R is not None and variant == "stdloc":
+        if R is not None and uses_dense_refine:
             R2, t2, dinl = dense_refine(R, t, fr, pts, colors, feats, K, size)
             drot, dtrans = pose_delta(R, t, R2, t2)
             if dinl >= max(12, ninl) and drot < 5.0 and dtrans < 0.35:
@@ -240,6 +242,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="/home/user/data/synthetic_stdloc")
     ap.add_argument("--out", default="/home/user/checkpoints/stdloc_synth")
-    ap.add_argument("--variant", choices=["stdloc", "baseline"], default="stdloc")
+    ap.add_argument("--variant", choices=["stdloc", "stdloc_sparse", "baseline"], default="stdloc")
     args = ap.parse_args()
     run(args.data, args.out, args.variant)

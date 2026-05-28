@@ -12,6 +12,10 @@ Continued from a previous workspace at reset milestone `none`. The implementatio
 
 One scoring issue was found and fixed: `scoring/reference.json` previously mixed synthetic reproduction labels with paper-style values. It now contains only paper-reported 7-Scenes reference numbers for the closest comparison, while `scores.json` is produced only from actual runs.
 
+Continuation audit on 2026-05-28 started from reset milestone `method_runs`. I re-read the method, data, evaluation, scripts, and scoring files. The implementation is still identifiable as STDLoc rather than a surrogate: the code has Feature Gaussian feature/color distillation, matching-oriented landmark scoring and anchor-neighborhood selection, scene-specific detector training from landmark projections, sparse 2D-3D matching with PnP-RANSAC, and dense feature/depth refinement. `eval/` remains independent from `method/` and only scores prediction JSON artifacts. Local `python validate.py --reference-only` and `python validate.py --compare` passed.
+
+To push beyond the restored `core_claim`, I added a secondary pipeline ablation output. `stdloc_sparse` runs the same matching-oriented landmarks and scene-specific detector but stops before dense feature refinement, allowing the evaluator to compare sparse-only predictions against sparse+dense-feature predictions.
+
 ## Results
 
 Job `56573bf7-ebb` generated the synthetic scene and completed the baseline branch before the STDLoc branch crashed during detector target construction. The baseline was intentionally weak and non-trivial: it scored 1081.17 cm median translation error, 90.00 degrees median rotation error, and 0.0% 5 cm / 5 degree recall.
@@ -34,6 +38,8 @@ The evaluator now makes the synthetic scene's unit convention explicit: one gene
 - STDLoc (`STDLoc_7scenes_avg` mapping): 0.80 cm median translation error, 0.36 degrees median rotation error, and 100.0% recall at 5 cm / 5 degrees.
 
 The reproduced method improves both median error metrics and maintains perfect recall on the packaged benchmark.
+
+Pending verification job: rerun `scripts/reproduce.sh` with the new sparse-only ablation so `scoring/scores.json` also contains `synthetic_pipeline_ablation`.
 
 ## Remaining
 
