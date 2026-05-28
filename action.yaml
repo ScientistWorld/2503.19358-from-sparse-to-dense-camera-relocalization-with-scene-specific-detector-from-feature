@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU smoke job after scoring-audit fix: generate synthetic scene, run baseline and STDLoc pipeline, evaluate prediction artifacts, and write scoring/scores.json."
+notes: "Retry CPU smoke job after fixing detector target index clamping; expected to complete STDLoc predictions and write scoring/scores.json."

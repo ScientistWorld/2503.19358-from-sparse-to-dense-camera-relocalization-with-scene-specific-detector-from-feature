@@ -14,11 +14,13 @@ One scoring issue was found and fixed: `scoring/reference.json` previously mixed
 
 ## Results
 
-No compute job has completed yet. The next submitted job runs `scripts/reproduce.sh`, which generates data, runs the baseline, runs STDLoc, evaluates both, and writes `scoring/scores.json`.
+Job `56573bf7-ebb` generated the synthetic scene and completed the baseline branch before the STDLoc branch crashed during detector target construction. The baseline was intentionally weak and non-trivial: it scored 1081.17 cm median translation error, 90.00 degrees median rotation error, and 0.0% 5 cm / 5 degree recall.
+
+The crash was an out-of-bounds detector supervision index caused by rounding a valid projected coordinate at the right or bottom image edge. The detector target construction now clamps rounded pixel indices.
 
 ## Remaining
 
-Run the submitted job and inspect whether STDLoc improves over the weaker random-landmark/generic-detector baseline. If the method is within noise of the baseline, tune the detector training, landmark count, or matching thresholds before claiming `core_claim`.
+Rerun the smoke job and inspect whether STDLoc improves over the weaker random-landmark/generic-detector baseline. If the method is within noise of the baseline, tune the detector training, landmark count, or matching thresholds before claiming `core_claim`.
 
 ## Issues
 

@@ -108,7 +108,11 @@ def train_detector(data_dir, landmarks, out_path, steps=220):
         uv, z = project(pts[landmarks], fr["R"], fr["t"], K)
         ok = (z > 0) & (uv[:, 0] >= 0) & (uv[:, 0] < size[1]) & (uv[:, 1] >= 0) & (uv[:, 1] < size[0])
         for u, v in uv[ok]:
-            target[0, 0, int(round(v)), int(round(u))] = 1.0
+            # Coordinates are filtered before rounding, but a point at 127.6 in a
+            # 128-wide image rounds to 128. Clamp after rounding for the target map.
+            x = int(np.clip(round(u), 0, int(size[1]) - 1))
+            y = int(np.clip(round(v), 0, int(size[0]) - 1))
+            target[0, 0, y, x] = 1.0
         target = torch.nn.functional.max_pool2d(target, 5, 1, 2)
         loss = torch.nn.functional.binary_cross_entropy_with_logits(model(feat), target, pos_weight=torch.tensor(6.0))
         opt.zero_grad(); loss.backward(); opt.step()
