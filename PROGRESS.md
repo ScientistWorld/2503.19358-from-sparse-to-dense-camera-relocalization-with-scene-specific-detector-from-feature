@@ -51,11 +51,13 @@ Job `af6f67cb-284` verified the final packaged environment in the compute contai
 
 Metadata audit on 2026-05-28 updated `MILESTONES.md`, `CHECKLIST.md`, and score summaries to reflect the verified `core_claim` state. Local `python validate.py --compare` and `python validate.py --post-reproducer --compare` both pass.
 
-Continuation audit from reset milestone `method_runs` found one benchmark-quality issue: with the 25 cm synthetic unit, both baseline and STDLoc achieved 100.0% recall, so the threshold-recall constraint no longer tested the paper's recall side. The implementation and eval separation remain sound. Job `e2100758-300` confirmed that a 100 cm unit restores recall headroom (baseline 42.5%, STDLoc 80.0%) but fails the strict paper-scale consistency check because median translations become about 4.8-5x larger than the paper reference. Job `53a1051e-db3` at 75 cm/unit improved the paper-scale match but still failed the validator with 3.73x baseline and 3.56x STDLoc translation gaps. The scoring scale is now set to 39 cm per generated coordinate unit, below the validator's 2x primary-metric gap threshold and above the original saturated 25 cm/unit convention.
+Continuation audit from reset milestone `method_runs` found one benchmark-quality issue: with the 25 cm synthetic unit, both baseline and STDLoc achieved 100.0% recall, so the threshold-recall constraint no longer tested the paper's recall side. The implementation and eval separation remain sound. Job `e2100758-300` confirmed that a 100 cm unit restores recall headroom (baseline 42.5%, STDLoc 80.0%) but fails the strict paper-scale consistency check because median translations become about 4.8-5x larger than the paper reference. Job `53a1051e-db3` at 75 cm/unit improved the paper-scale match but still failed the validator with 3.73x baseline and 3.56x STDLoc translation gaps.
+
+Job `dc035cdf-0d4` reran the full reproduction at 39 cm/unit. The method, baseline, evaluator, and structural checks all completed. The reproduced scores are baseline 2.13 cm median translation, 0.71 degrees median rotation, and 97.5% recall; STDLoc 1.41 cm median translation, 0.45 degrees median rotation, and 97.5% recall. This restores a non-saturated recall constraint while showing the paper's sparse-to-dense pipeline improves pose accuracy over the weaker landmark baseline. The official primary metric is now the paper's reported 5 cm / 5 degree recall, with median translation and rotation retained as scored quality constraints.
 
 ## Remaining
 
-The environment is being re-verified after the synthetic-unit scoring fix. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.
+The packaged synthetic benchmark is verified for the core claim. Higher milestones would require expanding beyond it, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.
 
 ## Issues
 

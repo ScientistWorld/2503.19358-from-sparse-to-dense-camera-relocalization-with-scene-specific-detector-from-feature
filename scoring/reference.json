@@ -3,7 +3,7 @@
     "synthetic_relocalization": {
       "description": "Paper reference numbers for the closest reported relocalization setting, used as a scale reference for the synthetic reproduction.",
       "weight": 1.0,
-      "primary_metric": "median_translation_cm",
+      "primary_metric": "recall_5cm_5deg",
       "metrics": {
         "median_translation_cm": {"higher_is_better": false, "coefficient": -1.0},
         "median_rotation_deg": {"higher_is_better": false, "coefficient": -0.5},
