@@ -97,6 +97,8 @@ def train_feature_gaussian(data_dir, out_path):
 
 
 def train_detector(data_dir, landmarks, out_path, steps=360):
+    torch.manual_seed(11)
+    np.random.seed(11)
     d = Path(data_dir)
     scene = np.load(d / "scene.npz")
     pts, K, size = scene["points"], scene["K"], tuple(scene["size"])
@@ -175,8 +177,12 @@ def dense_refine(R, t, frame, points, colors, feats, K, size):
     grid = np.stack(np.meshgrid(np.arange(0, w, step), np.arange(0, h, step)), -1).reshape(-1, 2).astype(np.float32)
     sim = a @ b.T
     j = np.argmax(sim, axis=1)
+    reverse = np.argmax(sim, axis=0)
     conf = sim[np.arange(len(j)), j]
-    keep = conf > np.quantile(conf, 0.7)
+    mutual = reverse[j] == np.arange(len(j))
+    keep = mutual & (conf > np.quantile(conf, 0.65))
+    if int(keep.sum()) < 8:
+        keep = conf > np.quantile(conf, 0.8)
     p_render = p_render[keep]
     p_query = grid[j[keep]]
     z = depth[p_render[:, 1].astype(int), p_render[:, 0].astype(int)]
@@ -214,6 +220,7 @@ def run(data_dir, out_dir, variant="stdloc"):
         train_detector(data_dir, landmarks, det_path)
         model = Detector(feats.shape[1]); model.load_state_dict(torch.load(det_path, map_location="cpu")); model.eval()
     results = []
+    sparse_stage_results = []
     for name in load_frames(data_dir, "test"):
         fr = np.load(Path(data_dir) / f"{name}.npz")
         if uses_scene_detector:
@@ -229,12 +236,15 @@ def run(data_dir, out_dir, variant="stdloc"):
         qfeat /= np.maximum(np.linalg.norm(qfeat, axis=1, keepdims=True), 1e-6)
         R, t, ninl = solve_pose(kpts, qfeat, pts[landmarks], feats[landmarks], K)
         dinl = 0
+        sparse_stage_results.append({"name": name, "R": None if R is None else R.tolist(), "t": None if t is None else t.tolist(), "sparse_inliers": ninl, "dense_inliers": 0})
         if R is not None and uses_dense_refine:
             R2, t2, dinl = dense_refine(R, t, fr, pts, colors, feats, K, size)
             drot, dtrans = pose_delta(R, t, R2, t2)
             if dinl >= max(12, ninl) and drot < 5.0 and dtrans < 0.35:
                 R, t = R2, t2
         results.append({"name": name, "R": None if R is None else R.tolist(), "t": None if t is None else t.tolist(), "sparse_inliers": ninl, "dense_inliers": dinl})
+    if variant == "stdloc":
+        (out / "stdloc_sparse_predictions.json").write_text(json.dumps({"variant": "stdloc_sparse", "results": sparse_stage_results}, indent=2))
     (out / f"{variant}_predictions.json").write_text(json.dumps({"variant": variant, "results": results}, indent=2))
 
 

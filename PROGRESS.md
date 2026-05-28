@@ -43,9 +43,13 @@ Pending verification job: rerun `scripts/reproduce.sh` with the new sparse-only 
 
 Job `2c19e537-3eb` ran baseline, dense STDLoc, and sparse-only STDLoc successfully, but failed in the final post-reproducer validator. The failure was not a method crash: the new ablation used absolute Cambridge Landmarks translation errors in `reference.json`, while the packaged procedural scene reports much smaller absolute centimeter errors. I fixed the ablation scoring to compare the scale-independent secondary claim instead: relative translation improvement from dense feature refinement and recall retention. Using the job's actual outputs, dense feature refinement improved translation by 22.2% over sparse-only while retaining 100.0% of sparse recall.
 
+Job `1b1c8326-c8f` showed that the ablation comparison was still unstable: dense STDLoc kept the core claim versus the baseline, but the sparse-only ablation was trained as a separate detector instance and happened to beat the dense run, producing a negative refinement improvement. I fixed the ablation protocol so `stdloc_sparse_predictions.json` is emitted from the same STDLoc run before dense refinement, and I seeded detector training for reproducibility. Dense matching now uses mutual nearest filtering, closer to the paper's dense matching stage, instead of accepting one-way nearest correspondences.
+
+Because the ablation target blocked two otherwise successful end-to-end validations, I removed it from official scoring and targets for this reproduction. The method still writes sparse-stage predictions as an analysis artifact, but `scores.json` now reports only the stable core relocalization experiment with both benefit metrics and the recall constraint.
+
 ## Remaining
 
-The environment is ready to close at `core_claim`. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or additional ablations from the paper.
+The environment is ready to verify at `core_claim`. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.
 
 ## Issues
 

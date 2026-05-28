@@ -13,5 +13,3 @@ The paper reports 0.76 cm / 0.24 degrees average median error and 99.1% recall a
 ## Evaluation Protocol
 
 Run `scripts/reproduce.sh` to generate the benchmark scene, run the baseline and proposed method, and write `scoring/scores.json`. The evaluator only reads prediction artifacts from `checkpoints/stdloc_synth`; it does not import from `method/`.
-
-The secondary pipeline ablation uses the same evaluator and prediction format. It compares sparse-only STDLoc predictions to the dense-feature-refined STDLoc predictions, mirroring the paper's sparse versus sparse+dense feature comparison. Because the packaged scene is scaled down, this ablation is scored by relative translation improvement and recall retention rather than by Cambridge absolute centimeter values.

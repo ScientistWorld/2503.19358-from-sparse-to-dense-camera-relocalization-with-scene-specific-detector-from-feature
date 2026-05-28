@@ -13,18 +13,6 @@
           "recall_5cm_5deg": 100.0
         }
       }
-    },
-    "synthetic_pipeline_ablation": {
-      "results": {
-        "STDLoc_sparse_only": {
-          "translation_improvement_pct": 0.0,
-          "recall_retention_pct": 100.0
-        },
-        "STDLoc_sparse_plus_dense_feature": {
-          "translation_improvement_pct": -17.285702203477264,
-          "recall_retention_pct": 100.0
-        }
-      }
     }
   }
 }

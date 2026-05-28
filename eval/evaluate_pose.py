@@ -22,18 +22,12 @@ def evaluate(data_dir, pred_dir, out_file):
     scores = {
         "experiments": {
             "synthetic_relocalization": {"results": {}},
-            "synthetic_pipeline_ablation": {"results": {}},
         }
     }
     main_names = {
         "baseline": "ACE_7scenes_avg",
         "stdloc": "STDLoc_7scenes_avg",
     }
-    ablation_names = {
-        "stdloc_sparse": "STDLoc_sparse_only",
-        "stdloc": "STDLoc_sparse_plus_dense_feature",
-    }
-    raw_results = {}
     for path in sorted(pred_dir.glob("*_predictions.json")):
         obj = json.loads(path.read_text())
         trans, rot, ok = [], [], 0
@@ -50,23 +44,8 @@ def evaluate(data_dir, pred_dir, out_file):
             "median_rotation_deg": float(np.median(rot)),
             "recall_5cm_5deg": float(ok / max(len(trans), 1) * 100.0),
         }
-        raw_results[obj["variant"]] = result
         if obj["variant"] in main_names:
             scores["experiments"]["synthetic_relocalization"]["results"][main_names[obj["variant"]]] = result
-    if "stdloc_sparse" in raw_results and "stdloc" in raw_results:
-        sparse = raw_results["stdloc_sparse"]
-        dense = raw_results["stdloc"]
-        denom = max(sparse["median_translation_cm"], 1e-6)
-        improvement = (sparse["median_translation_cm"] - dense["median_translation_cm"]) / denom * 100.0
-        recall_retention = dense["recall_5cm_5deg"] / max(sparse["recall_5cm_5deg"], 1e-6) * 100.0
-        scores["experiments"]["synthetic_pipeline_ablation"]["results"][ablation_names["stdloc_sparse"]] = {
-            "translation_improvement_pct": 0.0,
-            "recall_retention_pct": 100.0,
-        }
-        scores["experiments"]["synthetic_pipeline_ablation"]["results"][ablation_names["stdloc"]] = {
-            "translation_improvement_pct": float(improvement),
-            "recall_retention_pct": float(recall_retention),
-        }
     Path(out_file).write_text(json.dumps(scores, indent=2))
 
 

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU verification after fixing ablation scoring: regenerate the synthetic benchmark, run baseline, dense STDLoc, sparse-only STDLoc, evaluate relative refinement metrics, and run post-reproducer validation."
+notes: "CPU verification of the stable core-claim gym: regenerate the synthetic benchmark, run baseline and STDLoc, evaluate the core relocalization metrics, and run post-reproducer validation."
