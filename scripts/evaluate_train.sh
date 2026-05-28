@@ -14,8 +14,8 @@ mkdir -p scoring
 
 PRED_DIR="${1:-checkpoints/stdloc_synth}"
 EXTRA_FLAG=()
-if [ "${STDLOC_INCLUDE_EXTRA_METHODS:-0}" = "1" ]; then
-  EXTRA_FLAG=(--include-unregistered)
+if [ "${STDLOC_REGISTERED_ONLY:-0}" = "1" ]; then
+  EXTRA_FLAG=(--registered-only)
 fi
 
 python -m eval.train.evaluate_pose_slice \

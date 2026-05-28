@@ -5,18 +5,40 @@
       "weight": 1.0,
       "primary_metric": "recall_5cm_5deg",
       "metrics": {
-        "median_translation_cm": {"higher_is_better": false, "coefficient": -1.0},
-        "median_rotation_deg": {"higher_is_better": false, "coefficient": -0.5},
-        "recall_5cm_5deg": {"higher_is_better": true, "coefficient": 0.7},
+        "median_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Median camera-position error in centimeters; the headline localization-accuracy quantity from the paper's relocalization tables."
+        },
+        "median_rotation_deg": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Median camera-orientation error in degrees; paired with translation error to score full 6DoF pose quality."
+        },
+        "recall_5cm_5deg": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Percentage of query poses localized within 5 cm and 5 degrees; the paper's headline recall threshold."
+        },
         "p90_translation_cm": {
           "higher_is_better": false,
           "coefficient": -0.4,
           "description": "Ninetieth-percentile translation error on the evaluated query poses; catches methods that improve the median while failing hard on a minority of views."
         },
+        "p90_rotation_deg": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Ninetieth-percentile rotation error on query poses; catches tail failures that can be hidden by median-only scoring."
+        },
         "recall_2cm_2deg": {
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Stricter pose recall at 2 cm and 2 degrees; rewards genuinely more accurate localization below the headline 5 cm / 5 degree threshold."
+        },
+        "valid_pose_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of required query frames with a non-null pose estimate; discourages methods from hiding failures by omitting difficult predictions."
         }
       },
       "results": {

@@ -12,6 +12,7 @@ VARIANT_TO_METHOD = {
     "baseline": "ACE_7scenes_avg",
     "stdloc": "STDLoc_7scenes_avg",
 }
+BLOCK_SIZE = 5
 
 
 def rotation_error(R_est, R_gt):
@@ -23,10 +24,10 @@ def rotation_error(R_est, R_gt):
 def load_slice_names(data_dir):
     manifest = json.loads((Path(data_dir) / "manifest.json").read_text())
     eval_names = [f["name"] for f in manifest["frames"] if f["split"] == "test"]
-    return set(eval_names[::2])
+    return {name for idx, name in enumerate(eval_names) if (idx // BLOCK_SIZE) % 2 == 0}
 
 
-def method_name_for_prediction(path, obj, include_unregistered):
+def method_name_for_prediction(path, obj, include_unregistered=True):
     variant = obj.get("variant") or path.name.removesuffix("_predictions.json")
     if variant in VARIANT_TO_METHOD:
         return VARIANT_TO_METHOD[variant]
@@ -60,11 +61,13 @@ def metric_block(rows, data_dir):
         "median_rotation_deg": float(np.median(rot)) if rot else 180.0,
         "recall_5cm_5deg": float(ok_5 / n * 100.0),
         "p90_translation_cm": float(np.percentile(trans, 90)) if trans else 999.0,
+        "p90_rotation_deg": float(np.percentile(rot, 90)) if rot else 180.0,
         "recall_2cm_2deg": float(ok_2 / n * 100.0),
+        "valid_pose_fraction": float((n - missing_pose) / n),
     }, missing_pose
 
 
-def evaluate(data_dir, pred_dir, out_file, include_unregistered=False):
+def evaluate(data_dir, pred_dir, out_file, include_unregistered=True):
     data_dir = Path(data_dir)
     pred_dir = Path(pred_dir)
     out_file = Path(out_file)
@@ -73,7 +76,7 @@ def evaluate(data_dir, pred_dir, out_file, include_unregistered=False):
     scores = {
         "_meta": {
             "slice": SLICE,
-            "data_split": "alternating_even_frames_from_synthetic_test_pool",
+            "data_split": "five_frame_blocks_0_2_4_6_from_synthetic_test_pool",
             "prediction_dir": str(pred_dir),
         },
         "experiments": {
@@ -123,9 +126,11 @@ if __name__ == "__main__":
     ap.add_argument("--pred", default="/home/user/checkpoints/stdloc_synth")
     ap.add_argument("--out", default="/home/user/scoring/scores_train.json")
     ap.add_argument(
-        "--include-unregistered",
-        action="store_true",
-        help="Also score prediction variants that are not present in reference.json.",
+        "--registered-only",
+        dest="include_unregistered",
+        action="store_false",
+        help="Only score prediction variants already mapped to reference.json names.",
     )
+    ap.set_defaults(include_unregistered=True)
     args = ap.parse_args()
     evaluate(args.data, args.pred, args.out, args.include_unregistered)

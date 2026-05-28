@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "Improvements: block-held-out train/test split, default scoring for new prediction artifacts, added p90 rotation and valid-pose guardrail metrics, completed metric descriptions. Notes: evaluator runtime not executed because this iteration is source-only and login-node Python lacks NumPy."
