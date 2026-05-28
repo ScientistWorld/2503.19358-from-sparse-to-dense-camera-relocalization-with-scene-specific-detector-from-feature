@@ -3,14 +3,14 @@
     "synthetic_relocalization": {
       "results": {
         "ACE_7scenes_avg": {
-          "median_translation_cm": 1083.218017578125,
-          "median_rotation_deg": 90.00280380249023,
-          "recall_5cm_5deg": 0.0
+          "median_translation_cm": 5.46954345703125,
+          "median_rotation_deg": 0.7060973644256592,
+          "recall_5cm_5deg": 42.5
         },
         "STDLoc_7scenes_avg": {
-          "median_translation_cm": 1020.3811340332031,
-          "median_rotation_deg": 90.01060485839844,
-          "recall_5cm_5deg": 0.0
+          "median_translation_cm": 7.902399301528931,
+          "median_rotation_deg": 0.8222836256027222,
+          "recall_5cm_5deg": 17.5
         }
       }
     }
