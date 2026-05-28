@@ -1,15 +1,13 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Evaluation reports median translation error in centimeters, median rotation error in degrees, and recall at a fixed pose threshold. Lower median errors are better; higher recall is better. Rotation error is the geodesic angle between estimated and ground-truth camera rotations.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The paper reports 0.76 cm / 0.24 degrees average median error and 99.1% recall at 5 cm / 5 degrees on 7-Scenes. It also reports 10.1 cm / 0.14 degrees average median error on Cambridge Landmarks. The reusable benchmark in this workspace uses a synthetic scene with the same pose-error metrics and includes a weaker landmark/detector baseline for sanity checking.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/reproduce.sh` to generate the benchmark scene, run the baseline and proposed method, and write `scoring/scores.json`. The evaluator only reads prediction artifacts from `checkpoints/stdloc_synth`; it does not import from `method/`.

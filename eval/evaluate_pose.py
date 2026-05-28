@@ -1,0 +1,43 @@
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+def rotation_error(R_est, R_gt):
+    d = R_est @ R_gt.T
+    c = np.clip((np.trace(d) - 1) / 2, -1, 1)
+    return float(np.degrees(np.arccos(c)))
+
+
+def evaluate(data_dir, pred_dir, out_file):
+    data_dir, pred_dir = Path(data_dir), Path(pred_dir)
+    scores = {"experiments": {"synthetic_relocalization": {"results": {}}}}
+    for path in sorted(pred_dir.glob("*_predictions.json")):
+        obj = json.loads(path.read_text())
+        trans, rot, ok = [], [], 0
+        for r in obj["results"]:
+            fr = np.load(data_dir / f"{r['name']}.npz")
+            if r["R"] is None:
+                trans.append(999.0); rot.append(180.0); continue
+            R, t = np.array(r["R"], np.float32), np.array(r["t"], np.float32)
+            trans.append(float(np.linalg.norm(t - fr["t"]) * 100.0))
+            rot.append(rotation_error(R, fr["R"]))
+            ok += int(trans[-1] < 5.0 and rot[-1] < 5.0)
+        name = "STDLoc_synthetic" if obj["variant"] == "stdloc" else "random_landmarks_detector"
+        scores["experiments"]["synthetic_relocalization"]["results"][name] = {
+            "median_translation_cm": float(np.median(trans)),
+            "median_rotation_deg": float(np.median(rot)),
+            "recall_5cm_5deg": float(ok / max(len(trans), 1) * 100.0),
+        }
+    Path(out_file).write_text(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="/home/user/data/synthetic_stdloc")
+    ap.add_argument("--pred", default="/home/user/checkpoints/stdloc_synth")
+    ap.add_argument("--out", default="/home/user/scoring/scores.json")
+    args = ap.parse_args()
+    evaluate(args.data, args.pred, args.out)

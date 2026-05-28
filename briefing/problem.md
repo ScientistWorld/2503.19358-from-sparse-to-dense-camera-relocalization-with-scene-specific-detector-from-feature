@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Estimate the 6-DoF camera pose of a query image in a pre-mapped scene without using an external pose prior. The system must work from image evidence and a scene map, producing an accurate camera rotation and translation for each query.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Reliable camera relocalization is needed for AR/VR, robotics, and autonomous navigation when a device revisits a known environment.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution returns poses with low median translation and rotation error and high recall under fixed pose-error thresholds. It should remain robust when sparse local texture is limited and should not depend on image retrieval as an oracle for the initial pose.

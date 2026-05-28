@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+mkdir -p checkpoints/stdloc_synth
+python -m baseline.run_baseline
+bash scripts/evaluate.sh checkpoints/stdloc_synth

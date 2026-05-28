@@ -18,7 +18,9 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+rm -rf checkpoints/stdloc_synth
+mkdir -p data/synthetic_stdloc checkpoints/stdloc_synth
+python -m data.synthetic_scene
+bash scripts/baseline.sh
+bash scripts/method.sh
+python validate.py --compare

@@ -10,5 +10,9 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p data/synthetic_stdloc checkpoints/stdloc_synth
+if [ ! -f data/synthetic_stdloc/scene.npz ]; then
+  python -m data.synthetic_scene
+fi
+python -m method.stdloc_synthetic --data data/synthetic_stdloc --out checkpoints/stdloc_synth --variant stdloc
+bash scripts/evaluate.sh checkpoints/stdloc_synth
