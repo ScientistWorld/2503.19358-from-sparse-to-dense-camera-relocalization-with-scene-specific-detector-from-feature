@@ -12,4 +12,4 @@ Tests pose accuracy on the fixed synthetic relocalization benchmark.
 - **Metric:** recall_2cm_2deg (higher is better)
 - **Metric:** valid_pose_fraction (higher is better)
 - **Run:** `bash scripts/evaluate.sh checkpoints/stdloc_synth`
-- **Reference mapping:** the reproduced synthetic baseline is reported under `ACE_7scenes_avg`, and the reproduced STDLoc pipeline is reported under `STDLoc_7scenes_avg`, to compare against the closest paper table entries.
+- **Reference mapping:** reproduced systems are reported under the closest paper comparison keys, `ACE_7scenes_avg` for the baseline and `STDLoc_7scenes_avg` for the paper-method incumbent.

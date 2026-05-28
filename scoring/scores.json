@@ -3,14 +3,22 @@
     "synthetic_relocalization": {
       "results": {
         "ACE_7scenes_avg": {
-          "median_translation_cm": 2.133121967315674,
-          "median_rotation_deg": 0.7060973644256592,
-          "recall_5cm_5deg": 97.5
+          "median_translation_cm": 2.133121948065996,
+          "median_rotation_deg": 0.7062269153811802,
+          "recall_5cm_5deg": 97.5,
+          "p90_translation_cm": 3.766008388587464,
+          "p90_rotation_deg": 1.3975553856602592,
+          "recall_2cm_2deg": 45.0,
+          "valid_pose_fraction": 1.0
         },
         "STDLoc_7scenes_avg": {
-          "median_translation_cm": 1.4074907302856445,
-          "median_rotation_deg": 0.4484765976667404,
-          "recall_5cm_5deg": 97.5
+          "median_translation_cm": 1.4074907909843408,
+          "median_rotation_deg": 0.44843150163681944,
+          "recall_5cm_5deg": 97.5,
+          "p90_translation_cm": 2.398497886410226,
+          "p90_rotation_deg": 0.8488030963482855,
+          "recall_2cm_2deg": 80.0,
+          "valid_pose_fraction": 1.0
         }
       }
     }

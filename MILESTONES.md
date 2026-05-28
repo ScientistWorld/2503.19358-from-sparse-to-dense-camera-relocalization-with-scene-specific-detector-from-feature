@@ -12,7 +12,7 @@
 ### [2026-05-28 20:42] - core_claim
 - Job `dc035cdf-0d4` ran the full packaged reproduction at 39 cm/unit and produced real prediction scores: baseline 2.13 cm / 0.71 degrees / 97.5% recall; STDLoc 1.41 cm / 0.45 degrees / 97.5% recall.
 - STDLoc's sparse-to-dense Feature Gaussian pipeline improves median translation and rotation error while maintaining non-saturated threshold recall on the same fixed benchmark.
-- The scoring definition now uses the paper's 5 cm / 5 degree recall as the primary paper-scale consistency metric, with median translation and rotation retained as scored quality constraints.
+- The scoring definition retains the paper's 5 cm / 5 degree recall and adds stricter 2 cm / 2 degree recall plus median and p90 pose errors so future improvements are not driven by a saturated threshold alone.
 
 ### [2026-05-28 21:08] - core_claim
 - Aligned `scripts/evaluate.sh` with the full declared metric set, including p90 errors, strict 2 cm / 2 degree recall, and valid-pose fraction.

@@ -6,11 +6,11 @@ The benchmark studies prior-free camera relocalization in a known scene using a 
 
 ## Core Contribution
 
-Work should remain in the sparse-to-dense visual relocalization family: select useful 3D scene landmarks, match query features to the scene map, estimate an initial pose, and refine pose using dense scene evidence.
+Work should remain in the visual relocalization family: estimate a 6-DoF query pose in a known scene from image evidence and the provided scene observations, without using a pose prior or test-label lookup.
 
 ## Approach Scope
 
-Scientists may improve landmark scoring, detector training, feature matching, pose robustification, dense refinement, or feature-field distillation. They may modify implementation details as long as the system remains a pose-from-image relocalizer using the provided scene map and query feature observations.
+Scientists may improve any part of the pose-estimation pipeline as long as the system remains a pose-from-image relocalizer using only the provided benchmark data and the standard prediction format.
 
 ## Out of Bounds
 
