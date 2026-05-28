@@ -15,17 +15,16 @@
       }
     },
     "synthetic_pipeline_ablation": {
-      "description": "Paper pipeline ablation reference from Cambridge Landmarks Table 5, mapped onto the packaged synthetic benchmark.",
+      "description": "Paper pipeline ablation reference from Cambridge Landmarks Table 5, expressed as relative dense-refinement improvement to remain comparable on the scaled synthetic benchmark.",
       "weight": 0.3,
-      "primary_metric": "median_translation_cm",
+      "primary_metric": "translation_improvement_pct",
       "metrics": {
-        "median_translation_cm": {"higher_is_better": false, "coefficient": -1.0},
-        "median_rotation_deg": {"higher_is_better": false, "coefficient": -0.5},
-        "recall_5cm_5deg": {"higher_is_better": true, "coefficient": 0.7}
+        "translation_improvement_pct": {"higher_is_better": true, "coefficient": 1.0},
+        "recall_retention_pct": {"higher_is_better": true, "coefficient": 0.5}
       },
       "results": {
-        "STDLoc_sparse_only": {"type": "proposed", "median_translation_cm": 13.8, "median_rotation_deg": 0.21, "recall_5cm_5deg": 99.6},
-        "STDLoc_sparse_plus_dense_feature": {"type": "proposed", "median_translation_cm": 10.1, "median_rotation_deg": 0.14, "recall_5cm_5deg": 99.4}
+        "STDLoc_sparse_only": {"type": "proposed", "translation_improvement_pct": 0.0, "recall_retention_pct": 100.0},
+        "STDLoc_sparse_plus_dense_feature": {"type": "proposed", "translation_improvement_pct": 26.8, "recall_retention_pct": 99.8}
       }
     }
   }

@@ -9,3 +9,5 @@ Current reproduced result: STDLoc reduces median translation error from 1.37 cm 
 ## synthetic_pipeline_ablation
 
 Tests whether the final dense feature-field refinement step improves the pose returned by the sparse initialization stage. The experiment uses the same held-out query poses and reports the same pose metrics, but compares two outputs from the same STDLoc family: one stopped after sparse matching and one refined with dense scene evidence.
+
+The score is expressed as relative translation improvement plus recall retention. This avoids comparing absolute Cambridge-scene centimeters to the smaller procedural scene while still testing the paper's stated effect of dense feature refinement.

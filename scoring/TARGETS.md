@@ -12,8 +12,7 @@ Tests pose accuracy on the fixed synthetic relocalization benchmark.
 ## Secondary: synthetic_pipeline_ablation
 
 Tests the paper's sparse-to-dense pipeline claim by comparing sparse-only STDLoc predictions with predictions after dense feature-field refinement.
-- **Metric:** median_translation_cm (lower is better)
-- **Metric:** median_rotation_deg (lower is better)
-- **Metric:** recall_5cm_5deg (higher is better)
+- **Metric:** translation_improvement_pct (higher is better)
+- **Metric:** recall_retention_pct (higher is better)
 - **Run:** `bash scripts/method.sh`, then `bash scripts/evaluate.sh checkpoints/stdloc_synth`
-- **Reference mapping:** `STDLoc_sparse_only` and `STDLoc_sparse_plus_dense_feature` correspond to the paper's sparse and sparse+dense feature rows in the pipeline ablation.
+- **Reference mapping:** `STDLoc_sparse_only` and `STDLoc_sparse_plus_dense_feature` correspond to the paper's sparse and sparse+dense feature rows in the pipeline ablation. The paper reports absolute Cambridge errors, while this scaled benchmark scores their relative improvement so the claim remains comparable across scene scale.

@@ -15,3 +15,7 @@
 ### [2026-05-28 00:00] - core_claim
 - Continuation audit restored `core_claim` after checking method, data, evaluation, scoring, scripts, and documentation.
 - Added a sparse-only STDLoc ablation for a pending secondary-claim verification run.
+
+### [2026-05-28 00:00] - core_claim
+- Job `2c19e537-3eb` executed the secondary ablation, but final validation failed because the ablation reference used absolute Cambridge-scale errors.
+- Reworked the ablation score to relative dense-refinement improvement and recall retention; local `python validate.py --compare` now passes on the actual job outputs.

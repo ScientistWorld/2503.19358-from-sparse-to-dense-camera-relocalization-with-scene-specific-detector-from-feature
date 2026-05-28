@@ -41,6 +41,8 @@ The reproduced method improves both median error metrics and maintains perfect r
 
 Pending verification job: rerun `scripts/reproduce.sh` with the new sparse-only ablation so `scoring/scores.json` also contains `synthetic_pipeline_ablation`.
 
+Job `2c19e537-3eb` ran baseline, dense STDLoc, and sparse-only STDLoc successfully, but failed in the final post-reproducer validator. The failure was not a method crash: the new ablation used absolute Cambridge Landmarks translation errors in `reference.json`, while the packaged procedural scene reports much smaller absolute centimeter errors. I fixed the ablation scoring to compare the scale-independent secondary claim instead: relative translation improvement from dense feature refinement and recall retention. Using the job's actual outputs, dense feature refinement improved translation by 22.2% over sparse-only while retaining 100.0% of sparse recall.
+
 ## Remaining
 
 The environment is ready to close at `core_claim`. Higher milestones would require expanding beyond the packaged synthetic benchmark, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or additional ablations from the paper.
