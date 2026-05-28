@@ -18,5 +18,8 @@ set -e
 cd /home/user
 
 mkdir -p checkpoints/stdloc_synth
+if [ ! -f data/synthetic_stdloc/scene.npz ]; then
+  python -m data.synthetic_scene
+fi
 python -m baseline.run_baseline
 bash scripts/evaluate.sh checkpoints/stdloc_synth

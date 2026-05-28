@@ -19,6 +19,11 @@
 - Updated `scoring/TARGETS.md` so the primary target matches `reference.json`.
 - Submitting a CPU test job to regenerate `scoring/scores.json` in the container and re-run validation.
 
+### [2026-05-28 21:15] - core_claim
+- Confirmed the official STDLoc code release exists and documented why this packaged benchmark remains a scaled synthetic reproduction.
+- Updated `scripts/run.sh` to regenerate the synthetic data, baseline, STDLoc predictions, train/test slice scores, and validation checks from scratch in the compute container.
+- Submitting a CPU test job for final clean-run verification.
+
 ### [2026-05-28 20:25] - core_claim
 - Implemented a scaled STDLoc reproduction with Feature Gaussian attribute distillation, matching-oriented landmark sampling, a scene-specific detector, sparse PnP-RANSAC, and dense feature/depth refinement.
 - Verified the packaged environment in compute job `af6f67cb-284`: `scripts/reproduce.sh` regenerated the procedural benchmark, ran baseline and STDLoc, and passed `python validate.py --post-reproducer --compare`.

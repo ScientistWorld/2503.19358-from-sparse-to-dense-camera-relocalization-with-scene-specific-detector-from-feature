@@ -57,6 +57,8 @@ Job `dc035cdf-0d4` reran the full reproduction at 39 cm/unit. The method, baseli
 
 Final scoring audit on 2026-05-28 aligned `scripts/evaluate.sh` with the richer train/test evaluator: it now reports median pose errors, 5 cm / 5 degree recall, p90 pose errors, 2 cm / 2 degree recall, and valid-pose fraction. `scoring/TARGETS.md` now matches `reference.json` by naming `recall_2cm_2deg` as the primary non-saturated recall target. A CPU test job is being submitted to regenerate `scoring/scores.json` inside the packaged container because the login-node Python environment lacks NumPy.
 
+Final packaging pass on 2026-05-28 checked the official project page and code release at `https://github.com/zju3dv/STDLoc`. The official repository confirms that full-scale reproduction uses CUDA Gaussian rasterization, public 7-Scenes/Cambridge assets, SuperPoint-style encoders, and pretrained maps; this workspace keeps the scaled synthetic benchmark because it is the feasible reusable gym under the available budget. `scripts/run.sh` now performs a clean end-to-end reproduction from regenerated data instead of only re-evaluating existing checkpoint artifacts, then writes the train/test slice score files and runs both validators.
+
 ## Remaining
 
 The packaged synthetic benchmark is verified for the core claim. Higher milestones would require expanding beyond it, for example by adding official 7-Scenes/Cambridge data, CUDA Feature Gaussian training, or a stable additional ablation from the paper.

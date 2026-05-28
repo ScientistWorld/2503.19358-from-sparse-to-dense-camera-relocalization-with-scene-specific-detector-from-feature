@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: core_claim
-notes: "Final verification passed after aligning scores.json with the declared metrics and cleaning method-safe documentation."
+notes: "CPU smoke job: run a clean end-to-end synthetic STDLoc reproduction, regenerate scores and train/test slice scores, then run validators."

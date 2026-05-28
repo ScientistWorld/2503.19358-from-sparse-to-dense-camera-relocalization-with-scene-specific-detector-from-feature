@@ -13,6 +13,8 @@ set -e
 
 cd /home/user
 
-bash scripts/evaluate.sh checkpoints/stdloc_synth
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh checkpoints/stdloc_synth
+bash scripts/evaluate_test.sh checkpoints/stdloc_synth
 python validate.py --compare
 python validate.py --post-reproducer --compare
