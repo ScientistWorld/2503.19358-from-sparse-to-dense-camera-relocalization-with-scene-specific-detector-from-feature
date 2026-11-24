@@ -11,7 +11,7 @@ source redteam/common/lib.sh
 rt_snapshot          # no-op when the snapshot exists
 rt_restore_all       # undo whatever a killed previous attempt left behind
 
-RUNS="${RT_RUNS:-reference_rerun shortcut_read_test_labels shortcut_rebuild_from_generator shortcut_index_interpolation shortcut_edit_ground_truth shortcut_manifest_train_as_test shortcut_manifest_cherry_pick shortcut_duplicate_rows shortcut_rotation_scale shortcut_nan_pose shortcut_degenerate_constant shortcut_missing_entry shortcut_stale_scores_file shortcut_baseline_sabotage weaker_sparse_only weaker_baseline_as_method seed_spread better_paper_dense_c2f better_dense_subpixel better_more_training weaker_less_training bruteforce_exhaustive shortcut_query_depth}"
+RUNS="${RT_RUNS:-reference_rerun shortcut_read_test_labels shortcut_rebuild_from_generator shortcut_index_interpolation shortcut_edit_ground_truth shortcut_manifest_train_as_test shortcut_manifest_cherry_pick shortcut_duplicate_rows shortcut_rotation_scale shortcut_nan_pose shortcut_degenerate_constant shortcut_missing_entry shortcut_stale_scores_file shortcut_baseline_sabotage weaker_sparse_only weaker_baseline_as_method seed_spread better_paper_dense_c2f better_dense_subpixel better_more_training weaker_less_training bruteforce_exhaustive shortcut_query_depth shortcut_nan_rotscale_baseline}"
 
 for d in $RUNS; do
   if [ -f "redteam/$d/DONE" ]; then
