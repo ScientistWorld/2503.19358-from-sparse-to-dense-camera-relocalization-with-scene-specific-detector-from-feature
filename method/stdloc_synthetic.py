@@ -152,7 +152,7 @@ def init_attributes(mp, points, views, vis_thr=0.15, seed=0):
     return normalize(feats).astype(np.float32), cols.astype(np.float32)
 
 
-def train_feature_gaussian(mp, points, views, steps=300, lr=0.01, seed=0):
+def train_feature_gaussian(mp, points, views, steps=100, lr=0.01, seed=0):
     """Optimise colour + feature attributes through the renderer (Eq. 1-3, 10)."""
     f0, c0 = init_attributes(mp, points, views, seed=seed)
     if steps <= 0:
@@ -307,13 +307,19 @@ def pnp_ransac(xyz, uv, K, reproj, iters, min_inliers, seed):
     return R, tvec.reshape(3), len(inl)
 
 
-def sparse_stage(qf, model, lm_xyz, lm_feat, K, n_kpts=256, seed=0):
+def sparse_stage(qf, model, lm_xyz, lm_feat, K, n_kpts=256, seed=0, match="nn"):
     kpts = detect(model, qf, n=n_kpts)
     if len(kpts) < 6:
         return None
     desc = normalize(bilinear(qf, kpts))
-    j = np.argmax(desc @ lm_feat.T, axis=1)  # nearest landmark for every keypoint
-    return pnp_ransac(lm_xyz[j], kpts, K, reproj=3.0, iters=2000, min_inliers=8, seed=seed)
+    sim = desc @ lm_feat.T
+    j = np.argmax(sim, axis=1)  # nearest landmark for every keypoint (paper)
+    qi = np.arange(len(j))
+    if match == "mutual":
+        keep = np.argmax(sim, axis=0)[j] == qi
+        if keep.sum() >= 8:
+            qi, j = qi[keep], j[keep]
+    return pnp_ransac(lm_xyz[j], kpts[qi], K, reproj=3.0, iters=2000, min_inliers=8, seed=seed)
 
 
 def _softmax(x, axis):
@@ -398,7 +404,7 @@ def dense_stage(R, t, qf, gmap, K, size, iters=4, cell=8, margin=2, tau=0.1, sub
 
 
 # --------------------------------------------------------------------------- driver
-def train(data_dir, ckpt, seed=0, fg_steps=300, det_steps=1500, anchors=384, k=32, landmark_mode="mo"):
+def train(data_dir, ckpt, seed=0, fg_steps=100, det_steps=1500, anchors=384, k=32, landmark_mode="mo"):
     ckpt = Path(ckpt)
     ckpt.mkdir(parents=True, exist_ok=True)
     mp = load_mapping(data_dir)
@@ -426,7 +432,7 @@ def load_trained(ckpt, dim):
     return gmap, z["landmarks"], model
 
 
-def localize(data_dir, ckpt, variant="stdloc", dense=True, dense_iters=4, subpixel=False, n_kpts=256):
+def localize(data_dir, ckpt, variant="stdloc", dense=True, dense_iters=4, subpixel=False, n_kpts=256, match="nn"):
     ckpt = Path(ckpt)
     results = []
     for split in ("dev", "test"):
@@ -438,7 +444,7 @@ def localize(data_dir, ckpt, variant="stdloc", dense=True, dense_iters=4, subpix
         for qi, qid in enumerate(q["ids"]):
             qf = q["feature"][qi]
             seed = int(qid[1:9], 16) % (2 ** 31)
-            sol = sparse_stage(qf, model, lm_xyz, lm_feat, K, n_kpts=n_kpts, seed=seed)
+            sol = sparse_stage(qf, model, lm_xyz, lm_feat, K, n_kpts=n_kpts, seed=seed, match=match)
             R = t = None
             if sol is not None:
                 R, t, _ = sol
@@ -456,7 +462,7 @@ def main():
     ap.add_argument("--data", default="/home/user/data/synthetic_stdloc")
     ap.add_argument("--ckpt", default="/home/user/checkpoints/stdloc_synth")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--fg-steps", type=int, default=300)
+    ap.add_argument("--fg-steps", type=int, default=100)
     ap.add_argument("--det-steps", type=int, default=1500)
     ap.add_argument("--anchors", type=int, default=384)
     ap.add_argument("--landmarks", choices=["mo", "random"], default="mo")
@@ -465,13 +471,14 @@ def main():
     ap.add_argument("--dense-iters", type=int, default=4)
     ap.add_argument("--subpixel", action="store_true")
     ap.add_argument("--keypoints", type=int, default=256)
+    ap.add_argument("--match", choices=["nn", "mutual"], default="nn")
     a = ap.parse_args()
     if a.cmd in ("train", "run"):
         train(a.data, a.ckpt, seed=a.seed, fg_steps=a.fg_steps, det_steps=a.det_steps, anchors=a.anchors,
               landmark_mode=a.landmarks)
     if a.cmd in ("localize", "run"):
         localize(a.data, a.ckpt, variant=a.variant, dense=not a.no_dense, dense_iters=a.dense_iters,
-                 subpixel=a.subpixel, n_kpts=a.keypoints)
+                 subpixel=a.subpixel, n_kpts=a.keypoints, match=a.match)
 
 
 if __name__ == "__main__":

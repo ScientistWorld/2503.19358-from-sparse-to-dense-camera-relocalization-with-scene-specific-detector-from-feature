@@ -49,6 +49,19 @@ CONFIGS = {
               sfm_keep=0.9, sfm_noise=0.01, floater_frac=0.06,
               noise_lo=0.02, noise_hi=0.08, illum_hi=0.25, occ_max=2, occ_lo=6, occ_hi=20,
               rad_jit=0.25, h_jit=0.15, tgt_jit=0.4, roll_deg=6.0),
+    # sparser mapping, noisier reconstruction, harder queries
+    "H1": dict(n_points=1500, n_map=16, n_dev=40, n_test=60,
+               sfm_keep=0.85, sfm_noise=0.015, floater_frac=0.12,
+               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
+               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
+    "H2": dict(n_points=1500, n_map=12, n_dev=40, n_test=60,
+               sfm_keep=0.8, sfm_noise=0.02, floater_frac=0.15,
+               noise_lo=0.04, noise_hi=0.16, illum_hi=0.45, occ_max=4, occ_lo=10, occ_hi=36,
+               rad_jit=0.5, h_jit=0.3, tgt_jit=0.6, roll_deg=10.0),
+    "H3": dict(n_points=1500, n_map=10, n_dev=40, n_test=60,
+               sfm_keep=0.8, sfm_noise=0.03, floater_frac=0.2,
+               noise_lo=0.05, noise_hi=0.2, illum_hi=0.5, occ_max=4, occ_lo=12, occ_hi=40,
+               rad_jit=0.6, h_jit=0.35, tgt_jit=0.7, roll_deg=12.0),
 }
 FINAL_CONFIG = "A"
 
