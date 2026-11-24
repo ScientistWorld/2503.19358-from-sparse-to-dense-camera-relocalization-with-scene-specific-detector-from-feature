@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Redteam done: paper-faithful c2f dense scores far higher (+4.3) and starved detector lower, but seed spread ~ ref-baseline gap (packaged ref = worst of 4 seeds) and dropping the dense stage does not lower the score. Major shortcuts: test poses/manifest/generator in agent-writable data/ (perfect scores), frame-index interpolation, 1000xR zero rotation error, NaN metrics, duplicate rows, stale scores file. See REDTEAM.md."
+notes: ""
