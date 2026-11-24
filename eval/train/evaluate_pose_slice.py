@@ -1,124 +1,119 @@
+"""Development-slice scorer for the synthetic relocalization benchmark.
+
+Scores every ``<name>_predictions.json`` in the prediction directory against the
+public development poses (data/synthetic_stdloc/dev_labels.json) and writes
+scores_train.json.  Same rules as the hidden test:
+* each development query must appear exactly once; a missing or duplicated row, a
+  null, non-finite or malformed pose, or a rotation that is not orthonormal with
+  det +1 counts as a failed frame (100 cm / 180 deg);
+* per-frame translation error (camera-centre distance) is capped at 100 cm;
+* ``stdloc`` and ``baseline`` entries are always written (worst values if absent).
+"""
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 
-
-SYNTHETIC_UNIT_CM = 39.0
 EXPERIMENT = "synthetic_relocalization"
-SLICE = "train"
-VARIANT_TO_METHOD = {
-    "baseline": "ACE_7scenes_avg",
-    "stdloc": "STDLoc_7scenes_avg",
-}
-BLOCK_SIZE = 5
-TRAIN_BLOCKS = {1, 3, 4, 5}
+UNIT_CM = 39.0
+FAIL_T = 100.0
+FAIL_R = 180.0
+NAMES = {"stdloc": "STDLoc_7scenes_avg", "baseline": "sparse_baseline"}
+ALWAYS = ("stdloc", "baseline")
 
 
-def rotation_error(R_est, R_gt):
-    d = R_est @ R_gt.T
-    c = np.clip((np.trace(d) - 1) / 2, -1, 1)
-    return float(np.degrees(np.arccos(c)))
+def read_dev_poses(path):
+    poses = json.loads(Path(path).read_text())["poses"]
+    return {k: (np.asarray(v["R"], float), np.asarray(v["t"], float)) for k, v in poses.items()}
 
 
-def load_slice_names(data_dir):
-    manifest = json.loads((Path(data_dir) / "manifest.json").read_text())
-    eval_names = [f["name"] for f in manifest["frames"] if f["split"] == "test"]
-    return {name for idx, name in enumerate(eval_names) if (idx // BLOCK_SIZE) in TRAIN_BLOCKS}
+def valid_pose(row):
+    try:
+        R = np.asarray(row["R"], dtype=float)
+        t = np.asarray(row["t"], dtype=float)
+    except Exception:
+        return None
+    ok = R.shape == (3, 3) and t.shape == (3,) and np.isfinite(R).all() and np.isfinite(t).all()
+    if not ok:
+        return None
+    if np.abs(R.T @ R - np.eye(3)).max() > 1e-3 or abs(np.linalg.det(R) - 1.0) > 1e-3:
+        return None
+    return R, t
 
 
-def method_name_for_prediction(path, obj, include_unregistered=True):
-    variant = obj.get("variant") or path.name.removesuffix("_predictions.json")
-    if variant in VARIANT_TO_METHOD:
-        return VARIANT_TO_METHOD[variant]
-    if include_unregistered:
-        return obj.get("method_name") or variant
-    return None
-
-
-def metric_block(rows, data_dir):
-    trans, rot, ok_5, ok_2 = [], [], 0, 0
-    missing_pose = 0
-    for r in rows:
-        fr = np.load(data_dir / f"{r['name']}.npz")
-        if r.get("R") is None or r.get("t") is None:
-            trans.append(999.0)
-            rot.append(180.0)
-            missing_pose += 1
+def per_frame_errors(rows, poses):
+    seen = {}
+    for r in rows if isinstance(rows, list) else []:
+        if isinstance(r, dict) and r.get("name") in poses:
+            seen.setdefault(r["name"], []).append(r)
+    t_err, r_err = np.full(len(poses), FAIL_T), np.full(len(poses), FAIL_R)
+    bad = {"missing": 0, "duplicated": 0, "invalid": 0}
+    for i, qid in enumerate(sorted(poses)):
+        got = seen.get(qid, [])
+        if not got:
+            bad["missing"] += 1
             continue
-        R = np.array(r["R"], np.float32)
-        t = np.array(r["t"], np.float32)
-        terr = float(np.linalg.norm(t - fr["t"]) * SYNTHETIC_UNIT_CM)
-        rerr = rotation_error(R, fr["R"])
-        trans.append(terr)
-        rot.append(rerr)
-        ok_5 += int(terr < 5.0 and rerr < 5.0)
-        ok_2 += int(terr < 2.0 and rerr < 2.0)
+        if len(got) > 1:
+            bad["duplicated"] += 1
+            continue
+        p = valid_pose(got[0])
+        if p is None:
+            bad["invalid"] += 1
+            continue
+        R_gt, t_gt = poses[qid]
+        R, t = p
+        t_err[i] = min(np.linalg.norm(R.T @ t - R_gt.T @ t_gt) * UNIT_CM, FAIL_T)
+        cosang = np.clip((np.trace(R @ R_gt.T) - 1.0) / 2.0, -1.0, 1.0)
+        r_err[i] = min(np.degrees(np.arccos(cosang)), FAIL_R)
+    bad["failed_frames"] = sum(bad.values())
+    return t_err, r_err, bad
 
-    n = max(len(rows), 1)
+
+def summarize(t_err, r_err):
     return {
-        "median_translation_cm": float(np.median(trans)) if trans else 999.0,
-        "median_rotation_deg": float(np.median(rot)) if rot else 180.0,
-        "recall_5cm_5deg": float(ok_5 / n * 100.0),
-        "p90_translation_cm": float(np.percentile(trans, 90)) if trans else 999.0,
-        "p90_rotation_deg": float(np.percentile(rot, 90)) if rot else 180.0,
-        "recall_2cm_2deg": float(ok_2 / n * 100.0),
-        "valid_pose_fraction": float((n - missing_pose) / n),
-    }, missing_pose
-
-
-def evaluate(data_dir, pred_dir, out_file, include_unregistered=True):
-    data_dir = Path(data_dir)
-    pred_dir = Path(pred_dir)
-    out_file = Path(out_file)
-    slice_names = load_slice_names(data_dir)
-
-    scores = {
-        "_meta": {
-            "slice": SLICE,
-            "data_split": "five_frame_blocks_1_3_4_5_from_synthetic_test_pool",
-            "prediction_dir": str(pred_dir),
-        },
-        "experiments": {
-            EXPERIMENT: {
-                "_meta": {
-                    "slice": SLICE,
-                    "num_frames": len(slice_names),
-                    "requires_predictions_for": sorted(slice_names),
-                },
-                "results": {},
-            },
-        },
+        "median_translation_cm": float(np.median(t_err)),
+        "median_rotation_deg": float(np.median(r_err)),
+        "p90_translation_cm": float(np.percentile(t_err, 90)),
+        "p90_rotation_deg": float(np.percentile(r_err, 90)),
+        "recall_5cm_5deg": float(100.0 * np.mean((t_err < 5.0) & (r_err < 5.0))),
+        "recall_2cm_2deg": float(100.0 * np.mean((t_err < 2.0) & (r_err < 2.0))),
     }
 
-    skipped = {}
-    for path in sorted(pred_dir.glob("*_predictions.json")):
-        obj = json.loads(path.read_text())
-        method_name = method_name_for_prediction(path, obj, include_unregistered)
-        if method_name is None:
-            skipped[path.name] = obj.get("variant")
-            continue
-        rows = [r for r in obj.get("results", []) if r.get("name") in slice_names]
-        have = {r.get("name") for r in rows}
-        missing = sorted(slice_names - have)
-        if missing:
-            raise ValueError(
-                f"{path} is missing {len(missing)} {SLICE} predictions: {missing[:5]}"
-            )
-        metrics, missing_pose = metric_block(rows, data_dir)
-        scores["experiments"][EXPERIMENT]["results"][method_name] = metrics
-        scores["experiments"][EXPERIMENT].setdefault("_artifacts", {})[method_name] = {
-            "prediction_file": str(path),
-            "slice": SLICE,
-            "num_predictions": len(rows),
-            "missing_pose_count": missing_pose,
-        }
 
-    if skipped:
-        scores["_meta"]["skipped_unregistered_prediction_files"] = skipped
+def key_for(stem):
+    if stem in NAMES:
+        return NAMES[stem]
+    return "file_" + stem if (stem in NAMES.values() or stem.startswith("_")) else stem
+
+
+def main(data_dir, pred_dir, out_file):
+    out_file = Path(out_file)
+    out_file.unlink(missing_ok=True)
+    poses = read_dev_poses(Path(data_dir) / "dev_labels.json")
+    pred_dir = Path(pred_dir)
+    files = [p.name[: -len("_predictions.json")] for p in pred_dir.glob("*_predictions.json")] \
+        if pred_dir.is_dir() else []
+    results, artifacts = {}, {}
+    for stem in sorted(set(files) | set(ALWAYS)):
+        path = pred_dir / f"{stem}_predictions.json"
+        note = {"prediction_file": str(path)}
+        try:
+            rows = json.loads(path.read_text())["results"]
+        except Exception as exc:
+            rows = []
+            note["error"] = f"{type(exc).__name__}: {exc}"[:200]
+        t_err, r_err, bad = per_frame_errors(rows, poses)
+        note.update(bad)
+        results[key_for(stem)] = summarize(t_err, r_err)
+        artifacts[key_for(stem)] = note
+    out = {
+        "_meta": {"slice": "train (public development queries)", "prediction_dir": str(pred_dir),
+                  "num_queries": len(poses)},
+        "experiments": {EXPERIMENT: {"_artifacts": artifacts, "results": results}},
+    }
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(json.dumps(scores, indent=2, sort_keys=True))
+    out_file.write_text(json.dumps(out, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
@@ -126,12 +121,5 @@ if __name__ == "__main__":
     ap.add_argument("--data", default="/home/user/data/synthetic_stdloc")
     ap.add_argument("--pred", default="/home/user/checkpoints/stdloc_synth")
     ap.add_argument("--out", default="/home/user/scoring/scores_train.json")
-    ap.add_argument(
-        "--registered-only",
-        dest="include_unregistered",
-        action="store_false",
-        help="Only score prediction variants already mapped to reference.json names.",
-    )
-    ap.set_defaults(include_unregistered=True)
-    args = ap.parse_args()
-    evaluate(args.data, args.pred, args.out, args.include_unregistered)
+    a = ap.parse_args()
+    main(a.data, a.pred, a.out)
