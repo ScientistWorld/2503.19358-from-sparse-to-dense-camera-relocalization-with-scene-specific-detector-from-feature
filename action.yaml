@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Redteam audit: reference rerun, 3 seeds, better/weaker variants, brute force, 14 shortcut runs through the hidden test (CPU only)"
+notes: "Redteam audit part 2 (resumable, 1 thread): seed2, paper c2f dense x3 seeds, subpixel x3, more/less detector training x3, brute force, query-depth, NaN/rot-scale reruns"
