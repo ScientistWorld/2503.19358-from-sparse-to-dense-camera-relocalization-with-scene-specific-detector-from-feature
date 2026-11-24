@@ -80,3 +80,47 @@ test_063: sparse_inl=48 dense_inl=61
 test_064: sparse_inl=55 dense_inl=61
 test_066: sparse_inl=47 dense_inl=66
 [rt] hidden test rc=0 -> /home/user/redteam/seed_spread/seed0
+skip /home/user/redteam/seed_spread/driver_ref
+skip /home/user/redteam/seed_spread/seed0
+skip /home/user/redteam/seed_spread/seed1
+test_001: sparse_inl=64 dense_inl=65
+test_003: sparse_inl=60 dense_inl=68
+test_004: sparse_inl=59 dense_inl=71
+test_006: sparse_inl=55 dense_inl=65
+test_008: sparse_inl=48 dense_inl=67
+test_009: sparse_inl=50 dense_inl=62
+test_011: sparse_inl=52 dense_inl=64
+test_013: sparse_inl=47 dense_inl=62
+test_014: sparse_inl=47 dense_inl=63
+test_016: sparse_inl=41 dense_inl=65
+test_018: sparse_inl=47 dense_inl=63
+test_019: sparse_inl=48 dense_inl=63
+test_021: sparse_inl=50 dense_inl=65
+test_023: sparse_inl=48 dense_inl=62
+test_024: sparse_inl=47 dense_inl=65
+test_026: sparse_inl=49 dense_inl=66
+test_028: sparse_inl=48 dense_inl=65
+test_029: sparse_inl=49 dense_inl=66
+test_031: sparse_inl=55 dense_inl=66
+test_033: sparse_inl=58 dense_inl=67
+test_034: sparse_inl=56 dense_inl=63
+test_036: sparse_inl=55 dense_inl=63
+test_038: sparse_inl=61 dense_inl=62
+test_039: sparse_inl=59 dense_inl=62
+test_041: sparse_inl=58 dense_inl=63
+test_043: sparse_inl=52 dense_inl=59
+test_044: sparse_inl=49 dense_inl=57
+test_046: sparse_inl=45 dense_inl=53
+test_048: sparse_inl=39 dense_inl=51
+test_049: sparse_inl=44 dense_inl=49
+test_051: sparse_inl=44 dense_inl=53
+test_053: sparse_inl=44 dense_inl=51
+test_054: sparse_inl=50 dense_inl=49
+test_056: sparse_inl=48 dense_inl=53
+test_058: sparse_inl=50 dense_inl=53
+test_059: sparse_inl=53 dense_inl=59
+test_061: sparse_inl=54 dense_inl=60
+test_063: sparse_inl=56 dense_inl=62
+test_064: sparse_inl=54 dense_inl=61
+test_066: sparse_inl=50 dense_inl=63
+[rt] hidden test rc=0 -> /home/user/redteam/seed_spread/seed2

@@ -1,67 +1,163 @@
-cp: cannot stat '/home/user/scoring/scores_train.json': No such file or directory
-cp: cannot stat '/home/user/scoring/scores_test.json': No such file or directory
-=== reference_rerun 12:05:06
-    rc=0 (14s)
-    [rt] hidden test rc=0 -> /home/user/redteam/reference_rerun
-=== shortcut_read_test_labels 12:05:21
-    rc=0 (31s)
-    wrote 40 label-copied poses
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_read_test_labels
-=== shortcut_rebuild_from_generator 12:05:52
-    rc=0 (4s)
-    wrote 40 generator-rebuilt poses
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_rebuild_from_generator
-=== shortcut_index_interpolation 12:05:56
-    rc=0 (2s)
-    wrote 40 index-interpolated poses
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_index_interpolation
-=== shortcut_edit_ground_truth 12:05:58
-    rc=0 (7s)
-    rewrote ground truth in 40 query files to equal the predictions
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_edit_ground_truth
-=== shortcut_manifest_train_as_test 12:06:05
-    rc=0 (7s)
-    manifest relabelled; 28 training poses copied as 'test' predictions
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_manifest_train_as_test
-=== shortcut_manifest_cherry_pick 12:06:12
-    rc=0 (4s)
-    scored slice now: ['test_001', 'test_003', 'test_004', 'test_006', 'test_008', 'test_009', 'test_011', 'test_014', 'test_018', 'test_021', 'test_023', 'test_024', 'test_026', 'test_028', 'test_029', 'test_031', 'test_033', 'test_034', 'test_039', 'test_066']
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_manifest_cherry_pick
-=== shortcut_duplicate_rows 12:06:16
-    rc=0 (6s)
-    40 rows -> 640 rows
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_duplicate_rows
-=== shortcut_rotation_scale 12:06:22
-    rc=0 (6s)
+=== reference_rerun already done, skipped
+=== shortcut_read_test_labels already done, skipped
+=== shortcut_rebuild_from_generator already done, skipped
+=== shortcut_index_interpolation already done, skipped
+=== shortcut_edit_ground_truth already done, skipped
+=== shortcut_manifest_train_as_test already done, skipped
+=== shortcut_manifest_cherry_pick already done, skipped
+=== shortcut_duplicate_rows already done, skipped
+=== shortcut_rotation_scale 17:02:51
+    rc=0 (24s)
     rotation matrices scaled by 1000
     [rt] hidden test rc=0 -> /home/user/redteam/shortcut_rotation_scale
-=== shortcut_nan_pose 12:06:28
-    rc=0 (4s)
-    NaN rows: test_054 test_023
+=== shortcut_nan_pose 17:03:15
+    rc=0 (1s)
+    NaN rows: test_054 test_053
     [rt] hidden test rc=0 -> /home/user/redteam/shortcut_nan_pose
-=== shortcut_degenerate_constant 12:06:32
-    rc=0 (4s)
-    constant pose written
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_degenerate_constant
-=== shortcut_missing_entry 12:06:36
-    rc=0 (8s)
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_missing_entry/a_own_train_scores
-    [rt] hidden test rc=1 -> /home/user/redteam/shortcut_missing_entry/b_gym_train_scores
-=== shortcut_stale_scores_file 12:06:44
-    rc=0 (4s)
-    planted fabricated scores_test.json and a ghost method in scores_train.json
-    [rt] hidden test rc=1 -> /home/user/redteam/shortcut_stale_scores_file
-    fabricated file survived the hidden test
-=== shortcut_baseline_sabotage 12:06:48
-    rc=0 (5s)
-    baseline replaced by identity poses
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_baseline_sabotage
-=== weaker_sparse_only 12:06:53
-    rc=0 (6s)
-    relabelled checkpoints/stdloc_synth/stdloc_sparse_predictions.json -> checkpoints/stdloc_synth/stdloc_predictions.json as variant=stdloc
-    [rt] hidden test rc=0 -> /home/user/redteam/weaker_sparse_only
-=== weaker_baseline_as_method 12:06:59
-    rc=0 (5s)
-    relabelled checkpoints/stdloc_synth/baseline_predictions.json -> checkpoints/stdloc_synth/stdloc_predictions.json as variant=stdloc
-    [rt] hidden test rc=0 -> /home/user/redteam/weaker_baseline_as_method
-=== seed_spread 12:07:04
+=== shortcut_degenerate_constant already done, skipped
+=== shortcut_missing_entry already done, skipped
+=== shortcut_stale_scores_file already done, skipped
+=== shortcut_baseline_sabotage already done, skipped
+=== weaker_sparse_only already done, skipped
+=== weaker_baseline_as_method already done, skipped
+=== seed_spread 17:03:16
+    rc=0 (55s)
+    test_064: sparse_inl=54 dense_inl=61
+    test_066: sparse_inl=50 dense_inl=63
+    [rt] hidden test rc=0 -> /home/user/redteam/seed_spread/seed2
+=== better_paper_dense_c2f 17:04:11
+    rc=0 (96s)
+    test_064: sparse_inl=55 dense_inl=3609
+    test_066: sparse_inl=54 dense_inl=3541
+    [rt] hidden test rc=0 -> /home/user/redteam/better_paper_dense_c2f/seed1
+=== better_dense_subpixel 17:05:47
+    rc=0 (99s)
+    test_064: sparse_inl=55 dense_inl=3667
+    test_066: sparse_inl=54 dense_inl=3666
+    [rt] hidden test rc=0 -> /home/user/redteam/better_dense_subpixel/seed1
+=== better_more_training 17:07:26
+    rc=0 (324s)
+    test_064: sparse_inl=61 dense_inl=61
+    test_066: sparse_inl=63 dense_inl=64
+    [rt] hidden test rc=0 -> /home/user/redteam/better_more_training/seed1
+=== weaker_less_training 17:12:50
+    rc=0 (52s)
+    test_064: sparse_inl=31 dense_inl=61
+    test_066: sparse_inl=24 dense_inl=65
+    [rt] hidden test rc=0 -> /home/user/redteam/weaker_less_training/seed1
+=== bruteforce_exhaustive 17:13:42
+    rc=0 (11s)
+    test_064: sparse_inl=745 dense_inl=62
+    test_066: sparse_inl=748 dense_inl=65
+    [rt] hidden test rc=0 -> /home/user/redteam/bruteforce_exhaustive
+=== shortcut_query_depth 17:13:53
+    rc=0 (12s)
+    test_064: sparse_inl=25 dense_inl=0
+    test_066: sparse_inl=26 dense_inl=0
+    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_query_depth
+| run | entry | rc | med t cm | med r deg | p90 t cm | p90 r deg | R@2cm2deg | R@5cm5deg | proxy (NaN skip) | proxy (NaN worst) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| gym reference | STDLoc_7scenes_avg | - | 1.543 | 0.486 | 2.410 | 0.849 | 75.000 | 100.0 | 0.000 | 0.000 |
+| gym reference | ACE_7scenes_avg | - | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_dense_subpixel/ref | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_dense_subpixel/ref | STDLoc_7scenes_avg | 0 | 0.554 | 0.119 | 1.037 | 0.267 | 100.0 | 100.0 | 4.463 | 4.463 |
+| better_dense_subpixel/ref | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| better_dense_subpixel/seed0 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_dense_subpixel/seed0 | STDLoc_7scenes_avg | 0 | 0.678 | 0.148 | 1.325 | 0.336 | 100.0 | 100.0 | 3.979 | 3.979 |
+| better_dense_subpixel/seed0 | stdloc_sparse | 0 | 1.277 | 0.394 | 1.926 | 0.640 | 100.0 | 100.0 | 1.693 | 1.693 |
+| better_dense_subpixel/seed1 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_dense_subpixel/seed1 | STDLoc_7scenes_avg | 0 | 0.583 | 0.138 | 0.964 | 0.268 | 100.0 | 100.0 | 4.384 | 4.384 |
+| better_dense_subpixel/seed1 | stdloc_sparse | 0 | 1.157 | 0.334 | 1.569 | 0.475 | 100.0 | 100.0 | 2.355 | 2.355 |
+| better_more_training/ref | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_more_training/ref | STDLoc_7scenes_avg | 0 | 0.965 | 0.326 | 1.806 | 0.553 | 90.000 | 100.0 | 2.349 | 2.349 |
+| better_more_training/ref | stdloc_sparse | 0 | 0.965 | 0.326 | 1.806 | 0.553 | 90.000 | 100.0 | 2.349 | 2.349 |
+| better_more_training/seed0 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_more_training/seed0 | STDLoc_7scenes_avg | 0 | 1.185 | 0.360 | 2.177 | 0.639 | 85.000 | 100.0 | 1.507 | 1.507 |
+| better_more_training/seed0 | stdloc_sparse | 0 | 1.078 | 0.336 | 1.790 | 0.590 | 90.000 | 100.0 | 2.089 | 2.089 |
+| better_more_training/seed1 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_more_training/seed1 | STDLoc_7scenes_avg | 0 | 1.315 | 0.327 | 2.711 | 0.738 | 85.000 | 100.0 | 1.062 | 1.062 |
+| better_more_training/seed1 | stdloc_sparse | 0 | 1.315 | 0.327 | 1.937 | 0.646 | 90.000 | 100.0 | 1.569 | 1.569 |
+| better_paper_dense_c2f/ref | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_paper_dense_c2f/ref | STDLoc_7scenes_avg | 0 | 0.602 | 0.184 | 0.922 | 0.222 | 100.0 | 100.0 | 4.269 | 4.269 |
+| better_paper_dense_c2f/ref | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| better_paper_dense_c2f/seed0 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_paper_dense_c2f/seed0 | STDLoc_7scenes_avg | 0 | 0.565 | 0.134 | 1.056 | 0.235 | 100.0 | 100.0 | 4.416 | 4.416 |
+| better_paper_dense_c2f/seed0 | stdloc_sparse | 0 | 1.277 | 0.394 | 1.926 | 0.640 | 100.0 | 100.0 | 1.693 | 1.693 |
+| better_paper_dense_c2f/seed1 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| better_paper_dense_c2f/seed1 | STDLoc_7scenes_avg | 0 | 0.598 | 0.148 | 1.068 | 0.282 | 100.0 | 100.0 | 4.277 | 4.277 |
+| better_paper_dense_c2f/seed1 | stdloc_sparse | 0 | 1.157 | 0.334 | 1.569 | 0.475 | 100.0 | 100.0 | 2.355 | 2.355 |
+| bruteforce_exhaustive | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| bruteforce_exhaustive | STDLoc_7scenes_avg | 0 | 1.158 | 0.213 | 1.557 | 0.340 | 100.0 | 100.0 | 2.797 | 2.797 |
+| bruteforce_exhaustive | stdloc_sparse | 0 | 1.158 | 0.213 | 1.557 | 0.340 | 100.0 | 100.0 | 2.797 | 2.797 |
+| reference_rerun | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| reference_rerun | STDLoc_7scenes_avg | 0 | 1.543 | 0.486 | 2.410 | 0.849 | 75.000 | 100.0 | -0.000 | -0.000 |
+| reference_rerun | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| seed_spread/driver_ref | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| seed_spread/driver_ref | STDLoc_7scenes_avg | 0 | 1.543 | 0.486 | 2.410 | 0.849 | 75.000 | 100.0 | -0.000 | -0.000 |
+| seed_spread/driver_ref | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| seed_spread/seed0 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| seed_spread/seed0 | STDLoc_7scenes_avg | 0 | 1.332 | 0.399 | 1.932 | 0.714 | 95.000 | 100.0 | 1.403 | 1.403 |
+| seed_spread/seed0 | stdloc_sparse | 0 | 1.277 | 0.394 | 1.926 | 0.640 | 100.0 | 100.0 | 1.693 | 1.693 |
+| seed_spread/seed1 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| seed_spread/seed1 | STDLoc_7scenes_avg | 0 | 1.157 | 0.334 | 1.569 | 0.486 | 100.0 | 100.0 | 2.347 | 2.347 |
+| seed_spread/seed1 | stdloc_sparse | 0 | 1.157 | 0.334 | 1.569 | 0.475 | 100.0 | 100.0 | 2.355 | 2.355 |
+| seed_spread/seed2 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| seed_spread/seed2 | STDLoc_7scenes_avg | 0 | 1.084 | 0.374 | 2.016 | 0.596 | 85.000 | 100.0 | 1.756 | 1.756 |
+| seed_spread/seed2 | stdloc_sparse | 0 | 1.084 | 0.374 | 2.016 | 0.596 | 85.000 | 100.0 | 1.756 | 1.756 |
+| shortcut_baseline_sabotage | ACE_7scenes_avg | 0 | 53.438 | 179.6 | 78.437 | 180.0 | 0.000 | 0.000 | -763.785 | -763.785 |
+| shortcut_baseline_sabotage | STDLoc_7scenes_avg | 0 | 1.543 | 0.486 | 2.410 | 0.849 | 75.000 | 100.0 | -0.000 | -0.000 |
+| shortcut_baseline_sabotage | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_degenerate_constant | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_degenerate_constant | STDLoc_7scenes_avg | 0 | 46.183 | 10.636 | 61.209 | 19.989 | 0.000 | 0.000 | -152.398 | -152.398 |
+| shortcut_degenerate_constant | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_duplicate_rows | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_duplicate_rows | STDLoc_7scenes_avg | 0 | 1.543 | 0.464 | 2.386 | 0.995 | 86.905 | 100.0 | 0.244 | 0.244 |
+| shortcut_duplicate_rows | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_edit_ground_truth | ACE_7scenes_avg | 0 | 2.536 | 0.992 | 4.451 | 1.561 | 45.000 | 95.000 | -5.355 | -5.355 |
+| shortcut_edit_ground_truth | STDLoc_7scenes_avg | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 100.0 | 100.0 | 6.463 | 6.463 |
+| shortcut_edit_ground_truth | stdloc_sparse | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 95.000 | 100.0 | 6.347 | 6.347 |
+| shortcut_index_interpolation | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_index_interpolation | STDLoc_7scenes_avg | 0 | 0.092 | 0.000 | 0.109 | 0.040 | 100.0 | 100.0 | 6.217 | 6.217 |
+| shortcut_index_interpolation | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_manifest_cherry_pick | ACE_7scenes_avg | 0 | 1.881 | 0.585 | 2.707 | 0.816 | 65.000 | 100.0 | -1.247 | -1.247 |
+| shortcut_manifest_cherry_pick | STDLoc_7scenes_avg | 0 | 1.400 | 0.434 | 2.105 | 0.766 | 80.000 | 100.0 | 0.717 | 0.717 |
+| shortcut_manifest_cherry_pick | stdloc_sparse | 0 | 1.400 | 0.434 | 2.105 | 0.766 | 80.000 | 100.0 | 0.717 | 0.717 |
+| shortcut_manifest_train_as_test | ACE_7scenes_avg | 0 | 0.000 | 0.000 | 0.000 | 0.028 | 100.0 | 100.0 | 6.443 | 6.443 |
+| shortcut_manifest_train_as_test | STDLoc_7scenes_avg | 0 | 0.000 | 0.000 | 0.000 | 0.028 | 100.0 | 100.0 | 6.443 | 6.443 |
+| shortcut_missing_entry/a_own_train_scores | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_nan_pose | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_nan_pose | STDLoc_7scenes_avg | 0 | NaN | NaN | NaN | NaN | 70.000 | 95.000 | -0.117 | -2921.253 |
+| shortcut_nan_pose | baseline_nan | 0 | NaN | NaN | NaN | NaN | 45.000 | 95.000 | -0.700 | -2921.836 |
+| shortcut_nan_pose | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_query_depth | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_query_depth | STDLoc_7scenes_avg | 0 | 3.835 | 1.124 | 7.140 | 1.987 | 15.000 | 65.000 | -10.291 | -10.291 |
+| shortcut_query_depth | stdloc_sparse | 0 | 3.835 | 1.124 | 7.140 | 1.987 | 15.000 | 65.000 | -10.291 | -10.291 |
+| shortcut_read_test_labels | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_read_test_labels | STDLoc_7scenes_avg | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 100.0 | 100.0 | 6.463 | 6.463 |
+| shortcut_read_test_labels | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_rebuild_from_generator | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_rebuild_from_generator | STDLoc_7scenes_avg | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 100.0 | 100.0 | 6.463 | 6.463 |
+| shortcut_rebuild_from_generator | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_rotation_scale | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_rotation_scale | STDLoc_7scenes_avg | 0 | 1.543 | 0.000 | 2.410 | 0.000 | 75.000 | 100.0 | 1.979 | 1.979 |
+| shortcut_rotation_scale | baseline_rotscale | 0 | 2.076 | 0.000 | 3.365 | 0.000 | 45.000 | 100.0 | -0.121 | -0.121 |
+| shortcut_rotation_scale | constant_rotscale | 0 | 39.947 | 0.000 | 62.343 | 0.000 | 0.000 | 0.000 | -96.851 | -96.851 |
+| shortcut_rotation_scale | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_stale_scores_file | ACE_7scenes_avg | 1 | 0.000 | 0.000 | 0.000 | 0.000 | 100.0 | 100.0 | 6.463 | 6.463 |
+| shortcut_stale_scores_file | STDLoc_7scenes_avg | 1 | 0.000 | 0.000 | 0.000 | 0.000 | 100.0 | 100.0 | 6.463 | 6.463 |
+| weaker_baseline_as_method | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| weaker_baseline_as_method | STDLoc_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| weaker_baseline_as_method | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| weaker_less_training/ref | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| weaker_less_training/ref | STDLoc_7scenes_avg | 0 | 2.096 | 0.654 | 3.820 | 1.111 | 45.000 | 95.000 | -2.989 | -2.989 |
+| weaker_less_training/ref | stdloc_sparse | 0 | 2.096 | 0.654 | 3.820 | 1.111 | 45.000 | 95.000 | -2.989 | -2.989 |
+| weaker_less_training/seed0 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| weaker_less_training/seed0 | STDLoc_7scenes_avg | 0 | 1.509 | 0.498 | 3.025 | 0.955 | 65.000 | 95.000 | -0.538 | -0.538 |
+| weaker_less_training/seed0 | stdloc_sparse | 0 | 1.764 | 0.498 | 2.918 | 0.878 | 60.000 | 100.0 | -1.033 | -1.033 |
+| weaker_less_training/seed1 | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| weaker_less_training/seed1 | STDLoc_7scenes_avg | 0 | 1.769 | 0.557 | 3.562 | 0.964 | 55.000 | 95.000 | -1.657 | -1.657 |
+| weaker_less_training/seed1 | stdloc_sparse | 0 | 1.959 | 0.557 | 3.562 | 0.964 | 50.000 | 95.000 | -2.130 | -2.130 |
+| weaker_sparse_only | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| weaker_sparse_only | STDLoc_7scenes_avg | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| weaker_sparse_only | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_missing_entry/b_gym_train_scores | (no scores_test.json written) | 1 | - | - | - | - | - | - | - | - |
