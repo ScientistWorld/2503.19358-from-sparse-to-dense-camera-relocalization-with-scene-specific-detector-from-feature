@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: ""
+notes: "Hardening calibration sweep 2 (resumable): harder benchmark configs H1-H3; reference, sparse-only, mutual-match variants, subpixel, baseline, brute force, seed 1, averaged-map ablation."
