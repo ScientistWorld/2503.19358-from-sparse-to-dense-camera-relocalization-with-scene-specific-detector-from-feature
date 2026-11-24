@@ -164,6 +164,8 @@ def train_feature_gaussian(mp, points, views, steps=100, lr=0.01, seed=0):
     rows = np.concatenate([vw[0] + v * P for v, vw in enumerate(views)])
     cols = np.concatenate([vw[1] for vw in views])
     vals = np.concatenate([vw[2] for vw in views])
+    nz = vals > 1e-5  # drop fully occluded contributions
+    rows, cols, vals = rows[nz], cols[nz], vals[nz]
     W = torch.sparse_coo_tensor(torch.from_numpy(np.stack([rows, cols])), torch.from_numpy(vals.astype(np.float32)),
                                 (V * P, n)).coalesce()
     alpha = torch.from_numpy(np.stack([vw[3] for vw in views]).reshape(V * P))

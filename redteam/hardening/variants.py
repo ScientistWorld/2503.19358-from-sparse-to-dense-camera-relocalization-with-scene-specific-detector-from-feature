@@ -22,15 +22,25 @@ import method.stdloc_synthetic as m  # noqa: E402
 from data.synthetic_scene import load_mapping, load_queries  # noqa: E402
 
 
-def exhaustive_sparse(qf, gmap, K, seed):
+def exhaustive_sparse(qf, gmap, K, seed, subset=None):
     qn = np.linalg.norm(qf, axis=-1)
     ys, xs = np.where(qn > 0.5)
     q = m.normalize(qf[ys, xs])
-    sim = q @ gmap["feats"].T
-    j = sim.argmax(1)
-    mutual = sim.argmax(0)[j] == np.arange(len(j))
+    sub = np.arange(len(gmap["feats"])) if subset is None else subset
+    G = gmap["feats"][sub]
+    j = np.zeros(len(q), np.int64)
+    best_p = np.zeros(len(G), np.int64)
+    best_s = np.full(len(G), -np.inf)
+    for s0 in range(0, len(q), 2048):  # every pixel against every Gaussian, in chunks
+        sim = q[s0:s0 + 2048] @ G.T
+        j[s0:s0 + 2048] = sim.argmax(1)
+        cm = sim.max(0)
+        upd = cm > best_s
+        best_s[upd] = cm[upd]
+        best_p[upd] = s0 + sim.argmax(0)[upd]
+    mutual = best_p[j] == np.arange(len(j))
     uv = np.stack([xs, ys], 1).astype(np.float64)[mutual]
-    xyz = gmap["points"][j[mutual]].astype(np.float64)
+    xyz = gmap["points"][sub[j[mutual]]].astype(np.float64)
     return m.pnp_ransac(xyz, uv, K, reproj=3.0, iters=2000, min_inliers=8, seed=seed)
 
 
@@ -39,14 +49,17 @@ def _row(qid, R, t):
             "t": None if t is None else np.asarray(t).reshape(3).tolist()}
 
 
-def bruteforce(data_dir, ckpt, prefix):
+def bruteforce(data_dir, ckpt, prefix, visible_only=False):
     sparse_rows, dense_rows = [], []
+    subset = None
+    if visible_only:  # every Gaussian seen in >= 2 mapping views (no sampling)
+        subset = np.where(np.isfinite(np.load(Path(ckpt) / "stdloc_map.npz")["score"]))[0]
     for split in ("dev", "test"):
         q = load_queries(data_dir, split)
         gmap, _, _ = m.load_trained(ckpt, q["feature"].shape[-1])
         for qi, qid in enumerate(q["ids"]):
             seed = int(qid[1:9], 16)
-            sol = exhaustive_sparse(q["feature"][qi], gmap, q["K"], seed)
+            sol = exhaustive_sparse(q["feature"][qi], gmap, q["K"], seed, subset)
             if sol is None:
                 sparse_rows.append(_row(qid, None, None))
                 dense_rows.append(_row(qid, None, None))
@@ -78,8 +91,9 @@ if __name__ == "__main__":
     ap.add_argument("--data", default=str(ROOT / "data/synthetic_stdloc"))
     ap.add_argument("--ckpt", default=str(ROOT / "checkpoints/stdloc_synth"))
     ap.add_argument("--prefix", default=None)
+    ap.add_argument("--visible-only", action="store_true")
     a = ap.parse_args()
     if a.cmd == "bruteforce":
-        bruteforce(a.data, a.ckpt, a.prefix or "bruteforce")
+        bruteforce(a.data, a.ckpt, a.prefix or "bruteforce", a.visible_only)
     else:
         nearest_map(a.data, a.ckpt, a.prefix or "nearest_map")

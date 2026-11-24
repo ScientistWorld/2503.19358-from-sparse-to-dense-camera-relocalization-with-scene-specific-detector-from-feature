@@ -62,8 +62,21 @@ CONFIGS = {
                sfm_keep=0.8, sfm_noise=0.03, floater_frac=0.2,
                noise_lo=0.05, noise_hi=0.2, illum_hi=0.5, occ_max=4, occ_lo=12, occ_hi=40,
                rad_jit=0.6, h_jit=0.35, tgt_jit=0.7, roll_deg=12.0),
+    # scaled-up scene: many more (mostly occluded / blended) Gaussians
+    "D1": dict(n_points=6000, n_map=20, n_dev=50, n_test=100,
+               sfm_keep=0.9, sfm_noise=0.008, floater_frac=0.08,
+               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
+               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
+    "D2": dict(n_points=4000, n_map=20, n_dev=50, n_test=100,
+               sfm_keep=0.9, sfm_noise=0.008, floater_frac=0.08,
+               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
+               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
+    "D3": dict(n_points=9000, n_map=20, n_dev=50, n_test=100,
+               sfm_keep=0.9, sfm_noise=0.008, floater_frac=0.08,
+               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
+               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
 }
-FINAL_CONFIG = "A"
+FINAL_CONFIG = "D1"
 
 SIZE = (96, 128)
 DIM = 32
