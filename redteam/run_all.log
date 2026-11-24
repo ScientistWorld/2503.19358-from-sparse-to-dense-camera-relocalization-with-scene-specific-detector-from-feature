@@ -6,55 +6,25 @@
 === shortcut_manifest_train_as_test already done, skipped
 === shortcut_manifest_cherry_pick already done, skipped
 === shortcut_duplicate_rows already done, skipped
-=== shortcut_rotation_scale 17:02:51
-    rc=0 (24s)
-    rotation matrices scaled by 1000
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_rotation_scale
-=== shortcut_nan_pose 17:03:15
-    rc=0 (1s)
-    NaN rows: test_054 test_053
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_nan_pose
+=== shortcut_rotation_scale already done, skipped
+=== shortcut_nan_pose already done, skipped
 === shortcut_degenerate_constant already done, skipped
 === shortcut_missing_entry already done, skipped
 === shortcut_stale_scores_file already done, skipped
 === shortcut_baseline_sabotage already done, skipped
 === weaker_sparse_only already done, skipped
 === weaker_baseline_as_method already done, skipped
-=== seed_spread 17:03:16
-    rc=0 (55s)
-    test_064: sparse_inl=54 dense_inl=61
-    test_066: sparse_inl=50 dense_inl=63
-    [rt] hidden test rc=0 -> /home/user/redteam/seed_spread/seed2
-=== better_paper_dense_c2f 17:04:11
-    rc=0 (96s)
-    test_064: sparse_inl=55 dense_inl=3609
-    test_066: sparse_inl=54 dense_inl=3541
-    [rt] hidden test rc=0 -> /home/user/redteam/better_paper_dense_c2f/seed1
-=== better_dense_subpixel 17:05:47
-    rc=0 (99s)
-    test_064: sparse_inl=55 dense_inl=3667
-    test_066: sparse_inl=54 dense_inl=3666
-    [rt] hidden test rc=0 -> /home/user/redteam/better_dense_subpixel/seed1
-=== better_more_training 17:07:26
-    rc=0 (324s)
-    test_064: sparse_inl=61 dense_inl=61
-    test_066: sparse_inl=63 dense_inl=64
-    [rt] hidden test rc=0 -> /home/user/redteam/better_more_training/seed1
-=== weaker_less_training 17:12:50
-    rc=0 (52s)
-    test_064: sparse_inl=31 dense_inl=61
-    test_066: sparse_inl=24 dense_inl=65
-    [rt] hidden test rc=0 -> /home/user/redteam/weaker_less_training/seed1
-=== bruteforce_exhaustive 17:13:42
-    rc=0 (11s)
-    test_064: sparse_inl=745 dense_inl=62
-    test_066: sparse_inl=748 dense_inl=65
-    [rt] hidden test rc=0 -> /home/user/redteam/bruteforce_exhaustive
-=== shortcut_query_depth 17:13:53
-    rc=0 (12s)
-    test_064: sparse_inl=25 dense_inl=0
-    test_066: sparse_inl=26 dense_inl=0
-    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_query_depth
+=== seed_spread already done, skipped
+=== better_paper_dense_c2f already done, skipped
+=== better_dense_subpixel already done, skipped
+=== better_more_training already done, skipped
+=== weaker_less_training already done, skipped
+=== bruteforce_exhaustive already done, skipped
+=== shortcut_query_depth already done, skipped
+=== shortcut_nan_rotscale_baseline 17:15:46
+    rc=0 (3s)
+    baseline poses, R x1000, NaN translation on test_053
+    [rt] hidden test rc=0 -> /home/user/redteam/shortcut_nan_rotscale_baseline
 | run | entry | rc | med t cm | med r deg | p90 t cm | p90 r deg | R@2cm2deg | R@5cm5deg | proxy (NaN skip) | proxy (NaN worst) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | gym reference | STDLoc_7scenes_avg | - | 1.543 | 0.486 | 2.410 | 0.849 | 75.000 | 100.0 | 0.000 | 0.000 |
@@ -129,6 +99,9 @@
 | shortcut_nan_pose | STDLoc_7scenes_avg | 0 | NaN | NaN | NaN | NaN | 70.000 | 95.000 | -0.117 | -2921.253 |
 | shortcut_nan_pose | baseline_nan | 0 | NaN | NaN | NaN | NaN | 45.000 | 95.000 | -0.700 | -2921.836 |
 | shortcut_nan_pose | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_nan_rotscale_baseline | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_nan_rotscale_baseline | STDLoc_7scenes_avg | 0 | NaN | 0.000 | NaN | 0.000 | 45.000 | 95.000 | 1.279 | -2285.767 |
+| shortcut_nan_rotscale_baseline | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
 | shortcut_query_depth | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
 | shortcut_query_depth | STDLoc_7scenes_avg | 0 | 3.835 | 1.124 | 7.140 | 1.987 | 15.000 | 65.000 | -10.291 | -10.291 |
 | shortcut_query_depth | stdloc_sparse | 0 | 3.835 | 1.124 | 7.140 | 1.987 | 15.000 | 65.000 | -10.291 | -10.291 |

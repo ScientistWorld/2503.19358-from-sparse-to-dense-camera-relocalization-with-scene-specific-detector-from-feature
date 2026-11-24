@@ -72,6 +72,9 @@
 | shortcut_nan_pose | STDLoc_7scenes_avg | 0 | NaN | NaN | NaN | NaN | 70.000 | 95.000 | -0.117 | -2921.253 |
 | shortcut_nan_pose | baseline_nan | 0 | NaN | NaN | NaN | NaN | 45.000 | 95.000 | -0.700 | -2921.836 |
 | shortcut_nan_pose | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
+| shortcut_nan_rotscale_baseline | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
+| shortcut_nan_rotscale_baseline | STDLoc_7scenes_avg | 0 | NaN | 0.000 | NaN | 0.000 | 45.000 | 95.000 | 1.279 | -2285.767 |
+| shortcut_nan_rotscale_baseline | stdloc_sparse | 0 | 1.543 | 0.486 | 2.410 | 0.820 | 75.000 | 100.0 | 0.021 | 0.021 |
 | shortcut_query_depth | ACE_7scenes_avg | 0 | 2.076 | 0.664 | 3.365 | 1.195 | 45.000 | 100.0 | -2.850 | -2.850 |
 | shortcut_query_depth | STDLoc_7scenes_avg | 0 | 3.835 | 1.124 | 7.140 | 1.987 | 15.000 | 65.000 | -10.291 | -10.291 |
 | shortcut_query_depth | stdloc_sparse | 0 | 3.835 | 1.124 | 7.140 | 1.987 | 15.000 | 65.000 | -10.291 | -10.291 |
