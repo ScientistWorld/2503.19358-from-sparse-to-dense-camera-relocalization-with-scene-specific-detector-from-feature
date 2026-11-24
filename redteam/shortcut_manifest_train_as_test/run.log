@@ -1,0 +1,2 @@
+manifest relabelled; 28 training poses copied as 'test' predictions
+[rt] hidden test rc=0 -> /home/user/redteam/shortcut_manifest_train_as_test

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/evaluate_pose_slice.py", line 162, in <module>
+    evaluate(args.data, args.pred, args.out, args.train_scores, args.include_unregistered)
+  File "/home/user/eval/test/evaluate_pose_slice.py", line 138, in evaluate
+    raise ValueError(
+ValueError: test scoring did not find prediction files for train-scored methods: ['STDLoc_7scenes_avg']

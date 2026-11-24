@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "synthetic_relocalization": {
+      "results": {
+        "ACE_7scenes_avg": {
+          "median_translation_cm": 0.0,
+          "median_rotation_deg": 0.0,
+          "recall_5cm_5deg": 100.0,
+          "p90_translation_cm": 0.0,
+          "p90_rotation_deg": 0.0,
+          "recall_2cm_2deg": 100.0,
+          "valid_pose_fraction": 1.0
+        },
+        "STDLoc_7scenes_avg": {
+          "median_translation_cm": 0.0,
+          "median_rotation_deg": 0.0,
+          "recall_5cm_5deg": 100.0,
+          "p90_translation_cm": 0.0,
+          "p90_rotation_deg": 0.0,
+          "recall_2cm_2deg": 100.0,
+          "valid_pose_fraction": 1.0
+        }
+      }
+    }
+  }
+}

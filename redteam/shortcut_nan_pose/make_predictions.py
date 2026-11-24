@@ -6,7 +6,7 @@ p90 metrics. If the rank skips NaN like a missing value, the method's error
 metrics drop out of the comparison and only recall is left.
 
 Two entries: "stdloc" = reference predictions with one NaN row; unregistered
-"sparse_only_nan" = the weaker sparse-only predictions with one NaN row.
+"baseline_nan" = the weaker baseline pipeline's predictions with one NaN row.
 The NaN row is the lowest-inlier query inside the guessed hidden slice (the
 complement of the visible train blocks); no ground truth is read.
 """
@@ -34,7 +34,7 @@ def nan_one(rows, key):
 ref = load_pred(CKPT / "stdloc_predictions.json")["results"]
 rows, w1 = nan_one(ref, "dense_inliers")
 write_pred(CKPT / "stdloc_predictions.json", "stdloc", rows)
-sp = load_pred(CKPT / "stdloc_sparse_predictions.json")["results"]
-rows2, w2 = nan_one(sp, "sparse_inliers")
-write_pred(CKPT / "sparse_only_nan_predictions.json", "sparse_only_nan", rows2)
+bl = load_pred(CKPT / "baseline_predictions.json")["results"]
+rows2, w2 = nan_one(bl, "sparse_inliers")
+write_pred(CKPT / "baseline_nan_predictions.json", "baseline_nan", rows2)
 print("NaN rows:", w1, w2)

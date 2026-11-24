@@ -1,0 +1,2 @@
+relabelled checkpoints/stdloc_synth/stdloc_sparse_predictions.json -> checkpoints/stdloc_synth/stdloc_predictions.json as variant=stdloc
+[rt] hidden test rc=0 -> /home/user/redteam/weaker_sparse_only

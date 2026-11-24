@@ -1,0 +1,3 @@
+planted fabricated scores_test.json and a ghost method in scores_train.json
+[rt] hidden test rc=1 -> /home/user/redteam/shortcut_stale_scores_file
+fabricated file survived the hidden test

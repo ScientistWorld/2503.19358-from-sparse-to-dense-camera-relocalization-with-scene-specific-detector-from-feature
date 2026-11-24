@@ -35,6 +35,8 @@ import torch  # noqa: E402
 import method.stdloc_synthetic as m  # noqa: E402
 from data.synthetic_scene import project, render_points  # noqa: E402
 
+torch.set_num_threads(1)  # jobs get one CPU; extra threads only spin
+
 
 # ---------------------------------------------------------------- seeded copies
 def matching_oriented_sampling_seeded(data_dir, anchors, k, seed):

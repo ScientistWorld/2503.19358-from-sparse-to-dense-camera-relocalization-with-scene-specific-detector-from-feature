@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "data_split": "five_frame_blocks_0_2_6_7_from_synthetic_test_pool",
+    "prediction_dir": "checkpoints/stdloc_synth",
+    "required_methods_source": "scoring/scores_train.json",
+    "slice": "test"
+  },
+  "experiments": {
+    "synthetic_relocalization": {
+      "_artifacts": {
+        "ACE_7scenes_avg": {
+          "missing_pose_count": 0,
+          "num_predictions": 20,
+          "prediction_file": "checkpoints/stdloc_synth/baseline_predictions.json",
+          "slice": "test"
+        },
+        "STDLoc_7scenes_avg": {
+          "missing_pose_count": 0,
+          "num_predictions": 20,
+          "prediction_file": "checkpoints/stdloc_synth/stdloc_predictions.json",
+          "slice": "test"
+        },
+        "stdloc_sparse": {
+          "missing_pose_count": 0,
+          "num_predictions": 20,
+          "prediction_file": "checkpoints/stdloc_synth/stdloc_sparse_predictions.json",
+          "slice": "test"
+        }
+      },
+      "_meta": {
+        "num_frames": 20,
+        "requires_predictions_for": [
+          "test_001",
+          "test_003",
+          "test_004",
+          "test_006",
+          "test_008",
+          "test_009",
+          "test_011",
+          "test_014",
+          "test_018",
+          "test_021",
+          "test_023",
+          "test_024",
+          "test_026",
+          "test_028",
+          "test_029",
+          "test_031",
+          "test_033",
+          "test_034",
+          "test_039",
+          "test_066"
+        ],
+        "slice": "test"
+      },
+      "results": {
+        "ACE_7scenes_avg": {
+          "median_rotation_deg": 0.5854513943195343,
+          "median_translation_cm": 1.8806434273719788,
+          "p90_rotation_deg": 0.8160177290439607,
+          "p90_translation_cm": 2.706556606292725,
+          "recall_2cm_2deg": 65.0,
+          "recall_5cm_5deg": 100.0,
+          "valid_pose_fraction": 1.0
+        },
+        "STDLoc_7scenes_avg": {
+          "median_rotation_deg": 0.434370219707489,
+          "median_translation_cm": 1.3996858596801758,
+          "p90_rotation_deg": 0.7661929011344913,
+          "p90_translation_cm": 2.105382156372071,
+          "recall_2cm_2deg": 80.0,
+          "recall_5cm_5deg": 100.0,
+          "valid_pose_fraction": 1.0
+        },
+        "stdloc_sparse": {
+          "median_rotation_deg": 0.434370219707489,
+          "median_translation_cm": 1.399684488773346,
+          "p90_rotation_deg": 0.7661929011344913,
+          "p90_translation_cm": 2.105385279655457,
+          "recall_2cm_2deg": 80.0,
+          "recall_5cm_5deg": 100.0,
+          "valid_pose_fraction": 1.0
+        }
+      }
+    }
+  }
+}
