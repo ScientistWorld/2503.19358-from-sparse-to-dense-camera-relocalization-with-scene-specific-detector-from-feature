@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Redteam audit part 2 (resumable, 1 thread): seed2, paper c2f dense x3 seeds, subpixel x3, more/less detector training x3, brute force, query-depth, NaN/rot-scale reruns"
+notes: "Redteam part 3: one extra shortcut run (weak baseline + NaN translation + 1000xR), seconds on CPU"
