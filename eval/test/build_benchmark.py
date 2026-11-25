@@ -16,7 +16,6 @@ off-trajectory views with sensor noise, an appearance change in descriptor
 space and occluding objects; dev and test queries share one distribution.
 
 Run:  python -m eval.test.build_benchmark  (writes the files in place)
-      python -m eval.test.build_benchmark --config B --data tmp/x --labels tmp/x/test_labels.json
 """
 import argparse
 import hashlib
@@ -34,49 +33,16 @@ TEST_SEED = 16_180_339
 SPLIT_SALT = {"dev": "d7f1", "test": "c39a"}
 
 CONFIGS = {
-    # moderate nuisance
-    "A": dict(n_points=1500, n_map=28, n_dev=40, n_test=60,
-              sfm_keep=0.9, sfm_noise=0.01, floater_frac=0.06,
-              noise_lo=0.02, noise_hi=0.08, illum_hi=0.25, occ_max=2, occ_lo=6, occ_hi=20,
-              rad_jit=0.25, h_jit=0.15, tgt_jit=0.4, roll_deg=6.0),
-    # strong nuisance
-    "B": dict(n_points=1500, n_map=28, n_dev=40, n_test=60,
-              sfm_keep=0.9, sfm_noise=0.01, floater_frac=0.06,
-              noise_lo=0.04, noise_hi=0.14, illum_hi=0.40, occ_max=3, occ_lo=8, occ_hi=26,
-              rad_jit=0.30, h_jit=0.20, tgt_jit=0.5, roll_deg=8.0),
-    # denser world, moderate nuisance
-    "C": dict(n_points=2400, n_map=28, n_dev=40, n_test=60,
-              sfm_keep=0.9, sfm_noise=0.01, floater_frac=0.06,
-              noise_lo=0.02, noise_hi=0.08, illum_hi=0.25, occ_max=2, occ_lo=6, occ_hi=20,
-              rad_jit=0.25, h_jit=0.15, tgt_jit=0.4, roll_deg=6.0),
-    # sparser mapping, noisier reconstruction, harder queries
-    "H1": dict(n_points=1500, n_map=16, n_dev=40, n_test=60,
-               sfm_keep=0.85, sfm_noise=0.015, floater_frac=0.12,
-               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
-               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
-    "H2": dict(n_points=1500, n_map=12, n_dev=40, n_test=60,
-               sfm_keep=0.8, sfm_noise=0.02, floater_frac=0.15,
-               noise_lo=0.04, noise_hi=0.16, illum_hi=0.45, occ_max=4, occ_lo=10, occ_hi=36,
-               rad_jit=0.5, h_jit=0.3, tgt_jit=0.6, roll_deg=10.0),
-    "H3": dict(n_points=1500, n_map=10, n_dev=40, n_test=60,
-               sfm_keep=0.8, sfm_noise=0.03, floater_frac=0.2,
-               noise_lo=0.05, noise_hi=0.2, illum_hi=0.5, occ_max=4, occ_lo=12, occ_hi=40,
-               rad_jit=0.6, h_jit=0.35, tgt_jit=0.7, roll_deg=12.0),
-    # scaled-up scene: many more (mostly occluded / blended) Gaussians
-    "D1": dict(n_points=6000, n_map=20, n_dev=50, n_test=100,
-               sfm_keep=0.9, sfm_noise=0.008, floater_frac=0.08,
-               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
-               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
-    "D2": dict(n_points=4000, n_map=20, n_dev=50, n_test=100,
-               sfm_keep=0.9, sfm_noise=0.008, floater_frac=0.08,
-               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
-               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
-    "D3": dict(n_points=9000, n_map=20, n_dev=50, n_test=100,
-               sfm_keep=0.9, sfm_noise=0.008, floater_frac=0.08,
-               noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
-               rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
+    # Chosen after calibration (see HARDENING.md): 1.5k-Gaussian scene, 20 mapping views,
+    # SfM cloud with 15% missing points, 1.5 cm-scale position noise and 10% floaters;
+    # off-trajectory queries with sensor noise, descriptor-space appearance change and
+    # up to three occluders.
+    "final": dict(n_points=1500, n_map=20, n_dev=50, n_test=100,
+                  sfm_keep=0.85, sfm_noise=0.015, floater_frac=0.10,
+                  noise_lo=0.03, noise_hi=0.12, illum_hi=0.35, occ_max=3, occ_lo=8, occ_hi=30,
+                  rad_jit=0.4, h_jit=0.25, tgt_jit=0.5, roll_deg=8.0),
 }
-FINAL_CONFIG = "D1"
+FINAL_CONFIG = "final"
 
 SIZE = (96, 128)
 DIM = 32

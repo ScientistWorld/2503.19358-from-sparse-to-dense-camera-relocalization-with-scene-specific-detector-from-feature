@@ -78,6 +78,7 @@ def summarize(t_err, r_err):
         "p90_rotation_deg": float(np.percentile(r_err, 90)),
         "recall_5cm_5deg": float(100.0 * np.mean((t_err < 5.0) & (r_err < 5.0))),
         "recall_2cm_2deg": float(100.0 * np.mean((t_err < 2.0) & (r_err < 2.0))),
+        "recall_1cm_1deg": float(100.0 * np.mean((t_err < 1.0) & (r_err < 1.0))),
     }
 
 

@@ -28,7 +28,7 @@ LABELS = Path(__file__).resolve().with_name("test_labels.json")
 FILE_TO_KEY = {"stdloc": "STDLoc_7scenes_avg", "baseline": "sparse_baseline"}
 REQUIRED = ("stdloc", "baseline")
 METRICS = ("median_translation_cm", "median_rotation_deg", "p90_translation_cm", "p90_rotation_deg",
-           "recall_5cm_5deg", "recall_2cm_2deg")
+           "recall_5cm_5deg", "recall_2cm_2deg", "recall_1cm_1deg")
 
 
 def load_labels(path):
@@ -64,7 +64,7 @@ def rotation_error_deg(R_est, R_gt):
 def worst_metrics():
     return {"median_translation_cm": FAIL_T_CM, "median_rotation_deg": FAIL_R_DEG,
             "p90_translation_cm": FAIL_T_CM, "p90_rotation_deg": FAIL_R_DEG,
-            "recall_5cm_5deg": 0.0, "recall_2cm_2deg": 0.0}
+            "recall_5cm_5deg": 0.0, "recall_2cm_2deg": 0.0, "recall_1cm_1deg": 0.0}
 
 
 def score_rows(rows, labels):
@@ -102,6 +102,7 @@ def score_rows(rows, labels):
         "p90_rotation_deg": float(np.percentile(rot, 90)),
         "recall_5cm_5deg": float(np.mean((trans < 5.0) & (rot < 5.0)) * 100.0),
         "recall_2cm_2deg": float(np.mean((trans < 2.0) & (rot < 2.0)) * 100.0),
+        "recall_1cm_1deg": float(np.mean((trans < 1.0) & (rot < 1.0)) * 100.0),
     }
     counts["failed_frames"] = counts["missing"] + counts["duplicated"] + counts["invalid"]
     return metrics, counts

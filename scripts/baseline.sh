@@ -1,25 +1,9 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
-
+# Reference baseline: averaged-descriptor map, random landmarks, generic
+# keypoints, mutual-NN matching + PnP, no dense stage.
+# Writes checkpoints/stdloc_synth/baseline_predictions.json (dev + test queries).
 set -e
-
 cd /home/user
-
 mkdir -p checkpoints/stdloc_synth
-if [ ! -f data/synthetic_stdloc/scene.npz ]; then
-  python -m data.synthetic_scene
-fi
-python -m baseline.run_baseline
+python -m baseline.run_baseline --data data/synthetic_stdloc --out checkpoints/stdloc_synth
 bash scripts/evaluate.sh checkpoints/stdloc_synth

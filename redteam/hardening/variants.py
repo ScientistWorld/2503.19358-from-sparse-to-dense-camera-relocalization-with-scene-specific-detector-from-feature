@@ -5,6 +5,11 @@
               written as <prefix>_sparse and, after the paper's dense stage, <prefix>_dense.
   nearest_map pose of the mapping view whose feature map is most similar to the query
               (image-retrieval style prior, no 2D-3D matching).
+  refined_train  better variant: before Feature Gaussian training, refine every SfM point by
+              feature-metric re-triangulation (locate the peak of the point's descriptor
+              similarity near its projection in each mapping view, sub-pixel, then DLT
+              triangulation); then the unchanged STDLoc training.  Localize with
+              `python -m method.stdloc_synthetic localize --ckpt <ckpt>`.
 
 Usage: python redteam/hardening/variants.py bruteforce --data D --ckpt C [--prefix bf]
 """
@@ -85,9 +90,79 @@ def nearest_map(data_dir, ckpt, prefix):
     (Path(ckpt) / f"{prefix}_predictions.json").write_text(json.dumps({"results": rows}))
 
 
+def refine_points(mp, points, views, feats, win=2, vis_thr=0.3, min_peak=0.8, max_res=0.5, max_shift=0.06):
+    K = mp["K"]
+    h, w = mp["size"]
+    r = win + 1
+    dys, dxs = np.mgrid[-r:r + 1, -r:r + 1]
+    obs = [[] for _ in range(len(points))]
+    for v, (_, _, _, _, uv, _, own) in enumerate(views):
+        idx = np.where(own >= vis_thr)[0]
+        cx = np.floor(uv[idx, 0] + 0.5).astype(int)
+        cy = np.floor(uv[idx, 1] + 0.5).astype(int)
+        ok = (cx - r >= 0) & (cx + r < w) & (cy - r >= 0) & (cy + r < h)
+        idx, cx, cy = idx[ok], cx[ok], cy[ok]
+        if len(idx) == 0:
+            continue
+        patch = mp["feature"][v][cy[:, None, None] + dys[None], cx[:, None, None] + dxs[None]]
+        cs = np.einsum("mabd,md->mab", patch, feats[idx])
+        flat = cs[:, 1:-1, 1:-1].reshape(len(idx), -1).argmax(1)
+        ay, ax = np.divmod(flat, 2 * win + 1)
+        ay, ax = ay + 1, ax + 1
+        mi = np.arange(len(idx))
+        C = cs[mi, ay, ax]
+        L, Rr, U, Dn = cs[mi, ay, ax - 1], cs[mi, ay, ax + 1], cs[mi, ay - 1, ax], cs[mi, ay + 1, ax]
+        den_x, den_y = L - 2 * C + Rr, U - 2 * C + Dn
+        dx = np.clip(np.where(den_x < -1e-6, 0.5 * (L - Rr) / np.where(den_x < -1e-6, den_x, -1.0), 0.0), -0.5, 0.5)
+        dy = np.clip(np.where(den_y < -1e-6, 0.5 * (U - Dn) / np.where(den_y < -1e-6, den_y, -1.0), 0.0), -0.5, 0.5)
+        uo, vo = cx + (ax - r) + dx, cy + (ay - r) + dy
+        for i, uu, vv, c in zip(idx, uo, vo, C):
+            if c >= min_peak:
+                obs[i].append((v, uu, vv))
+    P = [K @ np.hstack([mp["R"][v], mp["t"][v][:, None]]) for v in range(len(mp["names"]))]
+    out = points.astype(np.float64).copy()
+    moved = 0
+    for i, o in enumerate(obs):
+        if len(o) < 3:
+            continue
+        A = np.concatenate([[uu * P[v][2] - P[v][0], vv * P[v][2] - P[v][1]] for v, uu, vv in o])
+        X = np.linalg.svd(A)[2][-1]
+        if abs(X[3]) < 1e-9:
+            continue
+        X = X[:3] / X[3]
+        res = []
+        for v, uu, vv in o:
+            pr = P[v] @ np.append(X, 1.0)
+            res.append(np.hypot(pr[0] / pr[2] - uu, pr[1] / pr[2] - vv) if pr[2] > 1e-6 else 1e9)
+        if np.mean(res) < max_res and np.linalg.norm(X - out[i]) < max_shift:
+            out[i] = X
+            moved += 1
+    return out.astype(np.float32), moved
+
+
+def refined_train(data_dir, ckpt, seed=0):
+    ckpt = Path(ckpt)
+    ckpt.mkdir(parents=True, exist_ok=True)
+    mp = load_mapping(data_dir)
+    pts = mp["points"]
+    views = m.map_visibility(mp, pts)
+    f0, _ = m.init_attributes(mp, pts, views, seed=seed)
+    pts2, moved = refine_points(mp, pts, views, f0)
+    m.log(f"refined {moved}/{len(pts)} SfM points")
+    views2 = m.map_visibility(mp, pts2)
+    feats, colors = m.train_feature_gaussian(mp, pts2, views2, steps=100, seed=seed)
+    score, _ = m.matching_scores(mp, feats, views2)
+    landmarks = m.matching_oriented_sampling(pts2, score, anchors=384, k=32, seed=3 + seed)
+    model = m.train_detector(mp, landmarks, views2, steps=1500, seed=11 + seed)
+    np.savez_compressed(ckpt / "stdloc_map.npz", points=pts2, colors=colors, feats=feats, landmarks=landmarks,
+                        score=score)
+    import torch
+    torch.save(model.state_dict(), ckpt / "stdloc_detector.pt")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["bruteforce", "nearest_map"])
+    ap.add_argument("cmd", choices=["bruteforce", "nearest_map", "refined_train"])
     ap.add_argument("--data", default=str(ROOT / "data/synthetic_stdloc"))
     ap.add_argument("--ckpt", default=str(ROOT / "checkpoints/stdloc_synth"))
     ap.add_argument("--prefix", default=None)
@@ -95,5 +170,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "bruteforce":
         bruteforce(a.data, a.ckpt, a.prefix or "bruteforce", a.visible_only)
+    elif a.cmd == "refined_train":
+        refined_train(a.data, a.ckpt)
     else:
         nearest_map(a.data, a.ckpt, a.prefix or "nearest_map")

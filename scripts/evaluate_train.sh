@@ -1,25 +1,12 @@
 #!/bin/bash
-# Train-slice evaluation entry point.
+# Development-slice scoring (public dev queries, labels in data/synthetic_stdloc).
+# Scores every <name>_predictions.json in the prediction directory with the
+# same rules as the hidden test and writes scoring/scores_train.json.
 #
-# Mirrors scripts/evaluate.sh:
 #   bash scripts/evaluate_train.sh [prediction_dir]
-#
-# Reads method prediction artifacts and writes scoring/scores_train.json.
-
 set -e
-
 cd /home/user
-
-mkdir -p scoring
-
-PRED_DIR="${1:-checkpoints/stdloc_synth}"
-EXTRA_FLAG=()
-if [ "${STDLOC_REGISTERED_ONLY:-0}" = "1" ]; then
-  EXTRA_FLAG=(--registered-only)
-fi
-
-python -m eval.train.evaluate_pose_slice \
-  --data data/synthetic_stdloc \
-  --pred "$PRED_DIR" \
-  --out scoring/scores_train.json \
-  "${EXTRA_FLAG[@]}"
+PRED_DIR="${1:-${STDLOC_PRED_DIR:-checkpoints/stdloc_synth}}"
+OUT_FILE="${STDLOC_TRAIN_OUT:-scoring/scores_train.json}"
+rm -f "$OUT_FILE"
+python -m eval.train.evaluate_pose_slice --data data/synthetic_stdloc --pred "$PRED_DIR" --out "$OUT_FILE"

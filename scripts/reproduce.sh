@@ -1,26 +1,14 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
-
+# Reproduce the gym's reference results end to end (CPU, ~5 minutes):
+# baseline + STDLoc predictions for every dev and test query, then the
+# development-slice scores (scoring/scores.json, scoring/scores_train.json)
+# and, where the hidden evaluator is present, scoring/scores_test.json.
 set -e
-
 cd /home/user
-
-rm -rf data/synthetic_stdloc checkpoints/stdloc_synth
-mkdir -p data/synthetic_stdloc checkpoints/stdloc_synth
-python -m data.synthetic_scene
+rm -rf checkpoints/stdloc_synth
 bash scripts/baseline.sh
 bash scripts/method.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh
+if [ -f eval/test/evaluate_pose_slice.py ] && [ -f eval/test/test_labels.json ]; then
+  bash scripts/evaluate_test.sh
+fi

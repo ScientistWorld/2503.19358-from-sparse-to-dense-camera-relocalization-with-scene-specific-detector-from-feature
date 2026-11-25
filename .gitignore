@@ -231,3 +231,9 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hardened benchmark data is tracked (its builder's seeds stay in eval/test/)
+!data/synthetic_stdloc/
+!data/synthetic_stdloc/*.npz
+# hardening check intermediates (map/detector copies)
+redteam/hardening/runs/*/ck/

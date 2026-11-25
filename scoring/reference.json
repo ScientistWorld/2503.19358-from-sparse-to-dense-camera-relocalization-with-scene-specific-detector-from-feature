@@ -1,50 +1,56 @@
 {
   "experiments": {
     "synthetic_relocalization": {
-      "description": "Paper reference numbers for the closest reported relocalization setting, used as a scale reference for the synthetic reproduction.",
-      "notes": "Median pose errors and recall reference values are transcribed from the paper's 7-Scenes averages. The p90 and valid-pose metrics are additional gym diagnostics; the paper did not report reference values for them.",
+      "description": "Prior-free 6-DoF relocalization of 100 hidden query views in a synthetic Feature-Gaussian scene (1.5k splats with 32-d descriptors), mapped from 20 posed views and a noisy, incomplete SfM-style point cloud with floaters. Queries are off-trajectory views with descriptor noise, an appearance change and occluders.",
+      "notes": "results: the gym's own reference run of the reproduced STDLoc pipeline (proposed) and of the sparse baseline on the hidden test slice; these are the values a submission is compared against. The setup is a scaled synthetic scene (1 scene unit = 39 cm), so the paper's 7-Scenes numbers are not on its scale; they are kept unchanged under _paper_results for reference only. recall_1cm_1deg is a stricter operating point added because recall at 2 cm / 2 deg saturates for every method that includes a dense refinement on this scene; the p90 metrics measure the failure tail. Per-frame translation error is the camera-centre distance, capped at 100 cm; a missing, duplicated, non-finite or non-orthonormal pose counts as a failed frame (100 cm / 180 deg).",
       "weight": 1.0,
-      "primary_metric": "recall_2cm_2deg",
+      "primary_metric": "median_translation_cm",
       "metrics": {
         "median_translation_cm": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Median camera-position error in centimeters; the headline localization-accuracy quantity from the paper's relocalization tables."
+          "coefficient": 1.0,
+          "description": "Median camera-centre error in centimetres over the hidden queries; the paper's headline accuracy quantity (Tables 1-2)."
         },
         "median_rotation_deg": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Median camera-orientation error in degrees; paired with translation error to score full 6DoF pose quality."
+          "coefficient": 0.75,
+          "description": "Median geodesic rotation error in degrees; the rotation half of the paper's headline accuracy."
         },
-        "recall_5cm_5deg": {
+        "recall_1cm_1deg": {
           "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Percentage of query poses localized within 5 cm and 5 degrees; retained as the paper headline threshold but unweighted because the first real split run saturated this metric on the train slice."
-        },
-        "p90_translation_cm": {
-          "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Ninetieth-percentile translation error on the evaluated query poses; catches methods that improve the median while failing hard on a minority of views."
-        },
-        "p90_rotation_deg": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Ninetieth-percentile rotation error on query poses; catches tail failures that can be hidden by median-only scoring."
+          "coefficient": 1.0,
+          "description": "Percentage of queries within 1 cm and 1 degree; the non-saturated precision recall for this scene."
         },
         "recall_2cm_2deg": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Stricter pose recall at 2 cm and 2 degrees; the primary non-saturated recall signal for this synthetic gym, rewarding genuinely more accurate localization below the headline threshold."
+          "coefficient": 0.5,
+          "description": "Percentage of queries within 2 cm and 2 degrees (paper Table 3, strict threshold)."
         },
-        "valid_pose_fraction": {
+        "recall_5cm_5deg": {
           "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Fraction of required query frames with a non-null pose estimate; retained as an unweighted guardrail because normal complete methods saturate it, while null poses are already penalized by the error and recall metrics."
+          "coefficient": 0.5,
+          "description": "Percentage of queries within 5 cm and 5 degrees (paper Table 3, headline threshold); drops with every failed localization."
+        },
+        "p90_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "90th-percentile camera-centre error; measures the failure tail that medians hide."
+        },
+        "p90_rotation_deg": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "90th-percentile rotation error; rotation counterpart of the failure tail."
         }
       },
       "results": {
+        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.6, "median_rotation_deg": 0.25, "recall_1cm_1deg": 75.0, "recall_2cm_2deg": 100.0, "recall_5cm_5deg": 100.0, "p90_translation_cm": 1.2, "p90_rotation_deg": 0.5},
+        "sparse_baseline": {"type": "baseline", "median_translation_cm": 9.0, "median_rotation_deg": 3.0, "recall_1cm_1deg": 0.0, "recall_2cm_2deg": 2.0, "recall_5cm_5deg": 25.0, "p90_translation_cm": 30.0, "p90_rotation_deg": 10.0}
+      },
+      "_paper_results": {
+        "note": "Paper-reported 7-Scenes averages (Tables 1 and 3), unchanged. Not on this synthetic scene's scale; not targets.",
         "ACE_7scenes_avg": {"type": "baseline", "median_translation_cm": 1.10, "median_rotation_deg": 0.34, "recall_5cm_5deg": 97.1, "recall_2cm_2deg": 83.3},
-        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1, "recall_2cm_2deg": 90.9}
+        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1, "recall_2cm_2deg": 90.9},
+        "STDLoc_cambridge_avg": {"type": "proposed", "median_translation_cm": 10.1, "median_rotation_deg": 0.14}
       }
     }
   }
