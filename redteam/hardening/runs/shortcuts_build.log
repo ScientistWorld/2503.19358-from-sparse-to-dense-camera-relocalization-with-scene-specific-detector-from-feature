@@ -1,0 +1,13 @@
+{
+  "queries_test_keys": [
+    "K",
+    "feature",
+    "ids",
+    "image",
+    "size"
+  ],
+  "pose_or_depth_keys_in_test_queries": [],
+  "test_ids_mentioned_in_public_json": 0,
+  "dev_test_id_overlap": 0,
+  "generator_functions_in_data_py": []
+}

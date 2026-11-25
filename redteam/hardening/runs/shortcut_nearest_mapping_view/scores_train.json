@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "num_queries": 50,
+    "prediction_dir": "redteam/hardening/runs/shortcut_nearest_mapping_view/pred",
+    "slice": "train (public development queries)"
+  },
+  "experiments": {
+    "synthetic_relocalization": {
+      "_artifacts": {
+        "STDLoc_7scenes_avg": {
+          "duplicated": 0,
+          "failed_frames": 0,
+          "invalid": 0,
+          "missing": 0,
+          "prediction_file": "redteam/hardening/runs/shortcut_nearest_mapping_view/pred/stdloc_predictions.json"
+        },
+        "sparse_baseline": {
+          "duplicated": 0,
+          "failed_frames": 0,
+          "invalid": 0,
+          "missing": 0,
+          "prediction_file": "redteam/hardening/runs/shortcut_nearest_mapping_view/pred/baseline_predictions.json"
+        }
+      },
+      "results": {
+        "STDLoc_7scenes_avg": {
+          "median_rotation_deg": 12.772995306390325,
+          "median_translation_cm": 32.83098451384249,
+          "p90_rotation_deg": 24.271884226815626,
+          "p90_translation_cm": 62.22696667781328,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 0.0,
+          "recall_5cm_5deg": 2.0
+        },
+        "sparse_baseline": {
+          "median_rotation_deg": 3.3703822690585445,
+          "median_translation_cm": 7.862065432974809,
+          "p90_rotation_deg": 5.838471302789715,
+          "p90_translation_cm": 12.988231678696957,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 2.0,
+          "recall_5cm_5deg": 20.0
+        }
+      }
+    }
+  }
+}

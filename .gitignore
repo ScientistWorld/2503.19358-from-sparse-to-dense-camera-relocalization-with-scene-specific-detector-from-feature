@@ -237,3 +237,6 @@ core.[0-9]*
 !data/synthetic_stdloc/*.npz
 # hardening check intermediates (map/detector copies)
 redteam/hardening/runs/*/ck/
+# hardening evidence: per-run predictions and scores (the generic `runs/` rule above would drop them)
+!redteam/hardening/runs/
+redteam/hardening/runs/*/ck/

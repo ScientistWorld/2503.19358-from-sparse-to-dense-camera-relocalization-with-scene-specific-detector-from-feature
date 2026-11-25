@@ -1,0 +1,13 @@
+[19:22:27] mapping: 20 views, 1393 SfM points
+/home/user/method/stdloc_synthetic.py:169: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  W = torch.sparse_coo_tensor(torch.from_numpy(np.stack([rows, cols])), torch.from_numpy(vals.astype(np.float32)),
+[19:22:33] feature-gaussian step 0: L_f=0.0740 L_rgb=0.0489
+[19:23:01] feature-gaussian step 50: L_f=0.0571 L_rgb=0.0345
+[19:23:27] feature-gaussian step 99: L_f=0.0570 L_rgb=0.0344
+[19:23:28] landmarks: 134 (mode=mo)
+[19:23:28] detector step 0: bce=1.3630
+[19:23:37] detector step 500: bce=0.8947
+[19:23:46] detector step 1000: bce=0.7164
+[19:23:55] detector step 1499: bce=0.5645
+[19:24:15] localized 50 dev queries
+[19:24:43] localized 100 test queries

@@ -39,5 +39,16 @@
 - Recomputed `scoring/scores_train.json` and `scoring/scores_test.json` from the saved prediction artifacts for the calibrated disjoint slices.
 - Confirmed `python validate.py`, `python validate.py --compare`, and `python validate.py --post-reproducer --compare` all pass.
 
+### [2026-11-25 01:00] - core_claim (hardening, iteration 11)
+- Rebuilt the gym's test (see HARDENING.md). Benchmark builder and secret seeds moved to `eval/test/`. Public data has no test poses. 100 hidden test queries, 50 public dev queries.
+- Restored the paper's pipeline in the reference: Feature Gaussian attribute training through the rendering loss; Eq. 4 matching-oriented sampling on trained features; plain nearest-landmark sparse matching; coarse-to-fine dense stage with 4 iterations.
+- Hardened evaluator: invalid, missing and duplicate poses count as failed frames at the worst value; required entries are always written; the method list comes from disk; stale scores are deleted before scoring.
+- Hidden test: STDLoc 0.582 cm / 0.234 deg, R@1cm1deg 85%, R@5cm5deg 100%; sparse baseline 7.49 cm / 3.29 deg, R@5cm5deg 20%.
+- Ablations on the same queries:
+  - Removing the dense stage costs 1.24 cm per query (95% CI [0.74, 2.09]).
+  - Removing Feature Gaussian training costs 0.29 cm (CI [0.17, 0.42]).
+  - Map-geometry refinement beats the reference (−0.14 cm, CI [−0.21, −0.07]).
+- `validate.py` passes (default, `--post-design`, `--post-reproducer`).
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

@@ -2,16 +2,26 @@
 
 ## Research Problem
 
-The benchmark studies prior-free camera relocalization in a known scene. The goal is to improve 6-DoF pose estimation from held-out query observations while preserving the same data, split, units, and evaluation protocol.
+Prior-free 6-DoF camera relocalization in a known scene: from posed mapping views and an imperfect point cloud, build a map, then recover the pose of each new query view, accurately and without failures, despite viewpoint change, descriptor noise, appearance change and occluders.
 
 ## Core Contribution
 
-Work should remain in the visual relocalization family: estimate one camera pose for each held-out query using only the provided training-scene observations and the query input, without using a pose prior or test-label lookup.
+Improve pose precision (median and tail error, 1 cm / 1° recall) while keeping every hidden query localized (5 cm / 5° and 2 cm / 2° recall, 90th-percentile error).
 
 ## Approach Scope
 
-Scientists may improve any part of the pose-estimation system as long as it uses only the provided benchmark data and writes the standard prediction format consumed by `scripts/evaluate.sh`.
+Any part of the system may change. For example:
+* how the map is built from the mapping views and point cloud (including refining or completing the geometry);
+* which map elements are used for matching and how query keypoints are chosen;
+* how correspondences are found and filtered;
+* how the initial pose is estimated and refined.
+
+The only interface is the prediction file consumed by the evaluation scripts.
 
 ## Out of Bounds
 
-Do not replace the task with direct lookup of test poses, image-index retrieval against test labels, leakage from held-out labels, or changes to benchmark data generation, split membership, units, thresholds, or metric definitions.
+The following are out of bounds:
+* reading or reconstructing the hidden test poses;
+* using development poses as mapping data;
+* editing the benchmark data, evaluator, units, thresholds or metric definitions;
+* any submission that does not provide exactly one rigid pose per query.

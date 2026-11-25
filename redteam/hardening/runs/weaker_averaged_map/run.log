@@ -1,0 +1,8 @@
+[19:27:19] mapping: 20 views, 1393 SfM points
+[19:27:20] landmarks: 127 (mode=mo)
+[19:27:26] detector step 0: bce=1.2766
+[19:27:35] detector step 500: bce=0.7674
+[19:27:44] detector step 1000: bce=0.6597
+[19:27:53] detector step 1499: bce=0.5478
+[19:28:14] localized 50 dev queries
+[19:28:43] localized 100 test queries

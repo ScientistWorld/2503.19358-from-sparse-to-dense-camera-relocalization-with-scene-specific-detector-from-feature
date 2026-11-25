@@ -1,3 +1,5 @@
+> Superseded: this note describes the gym before the iteration-11 hardening (old 20-frame split, old evaluator). See HARDENING.md for the current benchmark and evaluation.
+
 # Design Notes
 
 Checked the existing train/test evaluation split for STDLoc synthetic relocalization. The first pass already evaluated method prediction artifacts rather than rerunning the method, wrote separate train/test score files, and kept train/test evaluator modules independent.

@@ -43,14 +43,48 @@
         }
       },
       "results": {
-        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.6, "median_rotation_deg": 0.25, "recall_1cm_1deg": 75.0, "recall_2cm_2deg": 100.0, "recall_5cm_5deg": 100.0, "p90_translation_cm": 1.2, "p90_rotation_deg": 0.5},
-        "sparse_baseline": {"type": "baseline", "median_translation_cm": 9.0, "median_rotation_deg": 3.0, "recall_1cm_1deg": 0.0, "recall_2cm_2deg": 2.0, "recall_5cm_5deg": 25.0, "p90_translation_cm": 30.0, "p90_rotation_deg": 10.0}
+        "STDLoc_7scenes_avg": {
+          "type": "proposed",
+          "median_rotation_deg": 0.2341,
+          "median_translation_cm": 0.5822,
+          "p90_rotation_deg": 0.4351,
+          "p90_translation_cm": 1.1458,
+          "recall_1cm_1deg": 85.0,
+          "recall_2cm_2deg": 100.0,
+          "recall_5cm_5deg": 100.0
+        },
+        "sparse_baseline": {
+          "type": "baseline",
+          "median_rotation_deg": 3.2907,
+          "median_translation_cm": 7.485,
+          "p90_rotation_deg": 9.4439,
+          "p90_translation_cm": 25.0247,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 2.0,
+          "recall_5cm_5deg": 20.0
+        }
       },
       "_paper_results": {
         "note": "Paper-reported 7-Scenes averages (Tables 1 and 3), unchanged. Not on this synthetic scene's scale; not targets.",
-        "ACE_7scenes_avg": {"type": "baseline", "median_translation_cm": 1.10, "median_rotation_deg": 0.34, "recall_5cm_5deg": 97.1, "recall_2cm_2deg": 83.3},
-        "STDLoc_7scenes_avg": {"type": "proposed", "median_translation_cm": 0.76, "median_rotation_deg": 0.24, "recall_5cm_5deg": 99.1, "recall_2cm_2deg": 90.9},
-        "STDLoc_cambridge_avg": {"type": "proposed", "median_translation_cm": 10.1, "median_rotation_deg": 0.14}
+        "ACE_7scenes_avg": {
+          "type": "baseline",
+          "median_translation_cm": 1.1,
+          "median_rotation_deg": 0.34,
+          "recall_5cm_5deg": 97.1,
+          "recall_2cm_2deg": 83.3
+        },
+        "STDLoc_7scenes_avg": {
+          "type": "proposed",
+          "median_translation_cm": 0.76,
+          "median_rotation_deg": 0.24,
+          "recall_5cm_5deg": 99.1,
+          "recall_2cm_2deg": 90.9
+        },
+        "STDLoc_cambridge_avg": {
+          "type": "proposed",
+          "median_translation_cm": 10.1,
+          "median_rotation_deg": 0.14
+        }
       }
     }
   }

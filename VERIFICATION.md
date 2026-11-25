@@ -1,3 +1,5 @@
+> Superseded: this note describes the gym before the iteration-11 hardening (old 20-frame split, old evaluator). See HARDENING.md for the current benchmark and evaluation.
+
 # Verification Report
 
 ## Initial Assessment

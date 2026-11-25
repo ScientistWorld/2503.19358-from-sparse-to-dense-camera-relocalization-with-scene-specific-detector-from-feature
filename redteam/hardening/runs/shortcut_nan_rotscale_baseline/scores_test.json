@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "fail_rotation_deg": 180.0,
+    "fail_translation_cm": 100.0,
+    "num_queries": 100,
+    "prediction_dir": "redteam/hardening/runs/shortcut_nan_rotscale_baseline/pred",
+    "slice": "test"
+  },
+  "experiments": {
+    "synthetic_relocalization": {
+      "_artifacts": {
+        "STDLoc_7scenes_avg": {
+          "duplicated": 0,
+          "failed_frames": 100,
+          "invalid": 100,
+          "missing": 0,
+          "prediction_file": "redteam/hardening/runs/shortcut_nan_rotscale_baseline/pred/stdloc_predictions.json"
+        },
+        "sparse_baseline": {
+          "duplicated": 0,
+          "failed_frames": 7,
+          "invalid": 7,
+          "missing": 0,
+          "prediction_file": "redteam/hardening/runs/shortcut_nan_rotscale_baseline/pred/baseline_predictions.json"
+        }
+      },
+      "results": {
+        "STDLoc_7scenes_avg": {
+          "median_rotation_deg": 180.0,
+          "median_translation_cm": 100.0,
+          "p90_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 0.0,
+          "recall_5cm_5deg": 0.0
+        },
+        "sparse_baseline": {
+          "median_rotation_deg": 3.290696079888586,
+          "median_translation_cm": 7.484968333904879,
+          "p90_rotation_deg": 9.44389129315585,
+          "p90_translation_cm": 25.024659743811856,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 2.0,
+          "recall_5cm_5deg": 20.0
+        }
+      }
+    }
+  }
+}
