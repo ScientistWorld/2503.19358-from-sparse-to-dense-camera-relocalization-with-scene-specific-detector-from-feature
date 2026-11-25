@@ -52,11 +52,11 @@ def main():
     reflect = np.diag([1.0, 1.0, -1.0])
     write("reflection", [dict(r, R=(reflect @ np.asarray(r["R"])).tolist()) if r["R"] else r for r in ref])
     rows = [dict(r) for r in ref]
-    k = next(i for i, r in enumerate(rows) if r["name"] in test_ids)
+    k = next(i for i, r in enumerate(rows) if r["name"] in test_ids and r["R"] is not None)
     rows[k]["t"] = [float("nan")] * 3
     write("nan_pose", rows)
     rows = [dict(r, R=(1000.0 * np.asarray(r["R"])).tolist()) if r["R"] else dict(r) for r in base]
-    k = next(i for i, r in enumerate(rows) if r["name"] in test_ids)
+    k = next(i for i, r in enumerate(rows) if r["name"] in test_ids and r["R"] is not None)
     rows[k]["t"] = [float("nan")] * 3
     write("nan_rotscale_baseline", rows)
     test_rows = [r for r in ref if r["name"] in test_ids]

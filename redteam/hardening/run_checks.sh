@@ -110,5 +110,15 @@ if ! done_already shortcut_nearest_mapping_view; then
   $V nearest_map --data $D --ckpt $RUNS/shortcut_nearest_mapping_view/ck --prefix nm > /dev/null 2>&1
   finish shortcut_nearest_mapping_view $RUNS/shortcut_nearest_mapping_view/ck/nm_predictions.json
 fi
+echo "=== rescore non-shortcut runs against the current gym baseline $(date +%T)"
+for d in $RUNS/*/; do
+  n=$(basename $d)
+  case $n in shortcut_*) continue;; esac
+  [ -f $d/pred/stdloc_predictions.json ] || continue
+  cmp -s $d/pred/baseline_predictions.json $REFCK/baseline_predictions.json && continue
+  cp $REFCK/baseline_predictions.json $d/pred/
+  score $n
+  echo "  $n rescored"
+done
 echo "=== summary $(date +%T)"
 python redteam/hardening/summarize.py
