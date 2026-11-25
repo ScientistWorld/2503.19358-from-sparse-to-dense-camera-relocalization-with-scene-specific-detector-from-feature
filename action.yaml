@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Final hardening job: build hidden benchmark (final config), reproduce STDLoc reference + baseline, score train/test, run variants/seeds/brute force/shortcuts through scripts/evaluate_test.sh, validate.py."
+notes: "Final hardening job (rerun): fresh STDLoc reference + baseline on the built hidden benchmark, reference-dependent variants (sparse-only, subpixel, mutual, brute force, 8 iters), shortcuts through scripts/evaluate_test.sh, rescore, validate.py."
