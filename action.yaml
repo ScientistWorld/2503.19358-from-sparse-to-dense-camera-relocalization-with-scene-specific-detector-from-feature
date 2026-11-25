@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim
-notes: "Final hardening job (rerun): fresh STDLoc reference + baseline on the built hidden benchmark, reference-dependent variants (sparse-only, subpixel, mutual, brute force, 8 iters), shortcuts through scripts/evaluate_test.sh, rescore, validate.py."
+notes: "Hardened gym: test labels and secret builder only in eval/test/, the evaluator validates poses and scores failures at the worst value, the reference now runs the paper's STDLoc pipeline (dense stage 4 iters), and the test grew to 100 queries. Hidden test: ref 0.58cm/0.23deg (R@1cm1deg 85%) vs baseline 7.5cm. Every listed shortcut is closed; brute force ties the reference. Better variants beat the reference by more than paired noise. See HARDENING.md."
