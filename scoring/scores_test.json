@@ -1,70 +1,63 @@
 {
   "_meta": {
-    "data_split": "five_frame_blocks_0_2_6_7_from_synthetic_test_pool",
+    "fail_rotation_deg": 180.0,
+    "fail_translation_cm": 100.0,
+    "num_queries": 100,
     "prediction_dir": "checkpoints/stdloc_synth",
-    "required_methods_source": "scoring/scores_train.json",
     "slice": "test"
   },
   "experiments": {
     "synthetic_relocalization": {
       "_artifacts": {
-        "ACE_7scenes_avg": {
-          "missing_pose_count": 0,
-          "num_predictions": 20,
-          "prediction_file": "checkpoints/stdloc_synth/baseline_predictions.json",
-          "slice": "test"
-        },
         "STDLoc_7scenes_avg": {
-          "missing_pose_count": 0,
-          "num_predictions": 20,
-          "prediction_file": "checkpoints/stdloc_synth/stdloc_predictions.json",
-          "slice": "test"
+          "duplicated": 0,
+          "failed_frames": 100,
+          "invalid": 0,
+          "missing": 100,
+          "prediction_file": "checkpoints/stdloc_synth/stdloc_predictions.json"
+        },
+        "sparse_baseline": {
+          "duplicated": 0,
+          "failed_frames": 100,
+          "invalid": 0,
+          "missing": 100,
+          "prediction_file": "checkpoints/stdloc_synth/baseline_predictions.json"
+        },
+        "stdloc_sparse": {
+          "duplicated": 0,
+          "failed_frames": 100,
+          "invalid": 0,
+          "missing": 100,
+          "prediction_file": "checkpoints/stdloc_synth/stdloc_sparse_predictions.json"
         }
       },
-      "_meta": {
-        "num_frames": 20,
-        "requires_predictions_for": [
-          "test_001",
-          "test_003",
-          "test_004",
-          "test_006",
-          "test_008",
-          "test_018",
-          "test_019",
-          "test_021",
-          "test_023",
-          "test_024",
-          "test_051",
-          "test_053",
-          "test_054",
-          "test_056",
-          "test_058",
-          "test_059",
-          "test_061",
-          "test_063",
-          "test_064",
-          "test_066"
-        ],
-        "slice": "test"
-      },
       "results": {
-        "ACE_7scenes_avg": {
-          "median_rotation_deg": 0.663823447457407,
-          "median_translation_cm": 2.0761800077734267,
-          "p90_rotation_deg": 1.1953237866328679,
-          "p90_translation_cm": 3.3653369718925448,
-          "recall_2cm_2deg": 45.0,
-          "recall_5cm_5deg": 100.0,
-          "valid_pose_fraction": 1.0
-        },
         "STDLoc_7scenes_avg": {
-          "median_rotation_deg": 0.48603041006573294,
-          "median_translation_cm": 1.5427721253112607,
-          "p90_rotation_deg": 0.8488030963482855,
-          "p90_translation_cm": 2.4095484841945853,
-          "recall_2cm_2deg": 75.0,
-          "recall_5cm_5deg": 100.0,
-          "valid_pose_fraction": 1.0
+          "median_rotation_deg": 180.0,
+          "median_translation_cm": 100.0,
+          "p90_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 0.0,
+          "recall_5cm_5deg": 0.0
+        },
+        "sparse_baseline": {
+          "median_rotation_deg": 180.0,
+          "median_translation_cm": 100.0,
+          "p90_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 0.0,
+          "recall_5cm_5deg": 0.0
+        },
+        "stdloc_sparse": {
+          "median_rotation_deg": 180.0,
+          "median_translation_cm": 100.0,
+          "p90_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "recall_1cm_1deg": 0.0,
+          "recall_2cm_2deg": 0.0,
+          "recall_5cm_5deg": 0.0
         }
       }
     }
